@@ -10,6 +10,8 @@
 # account/assets/content.ts
 # account/assets/favicon.svg
 # account/assets/logo.svg
+# account/i18n/messages_en.properties
+# account/i18n/messages_zh_Hans.properties
 # account/root/header.module.css
 # account/root/Header.tsx
 # account/root/PageNav.tsx
@@ -18,6 +20,7 @@
 # admin/assets/icon.svg
 # admin/assets/logo.svg
 # admin/realm-settings/themes/ThemeSettings.tsx
+# shared/keycloak-ui-shared/icons/IconMapper.tsx
 # === Owned files end =====
 
 # === @keycloakify/keycloak-admin-ui v260700.0.3 ===
@@ -733,7 +736,6 @@
 /shared/keycloak-ui-shared/controls/SwitchControl.tsx
 /shared/keycloak-ui-shared/controls/TextAreaControl.tsx
 /shared/keycloak-ui-shared/controls/TextControl.tsx
-/shared/keycloak-ui-shared/icons/IconMapper.tsx
 /shared/keycloak-ui-shared/masthead/DefaultAvatar.tsx
 /shared/keycloak-ui-shared/masthead/KeycloakDropdown.tsx
 /shared/keycloak-ui-shared/masthead/Masthead.tsx
@@ -809,7 +811,6 @@
 /account/i18n/messages_da.properties
 /account/i18n/messages_de.properties
 /account/i18n/messages_el.properties
-/account/i18n/messages_en.properties
 /account/i18n/messages_es.properties
 /account/i18n/messages_eu.properties
 /account/i18n/messages_fa.properties
@@ -840,7 +841,6 @@
 /account/i18n/messages_tr.properties
 /account/i18n/messages_uk.properties
 /account/i18n/messages_vi.properties
-/account/i18n/messages_zh_Hans.properties
 /account/i18n/messages_zh_Hant.properties
 /account/organizations/Organizations.tsx
 /account/personal-info/PersonalInfo.tsx

@@ -50,6 +50,19 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
+    margin: 1px 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+.keycloak__page_nav__nav .pf-v5-c-nav__link:hover {
+    background: var(--sz-muted-bg);
+}
+
+.keycloak__page_nav__nav .pf-v5-c-nav__link.pf-m-current {
+    background: var(--sz-muted-bg);
+    color: var(--sz-accent);
+    font-weight: 600;
 }
 
 .keycloak__page_nav__nav .pf-v5-c-nav__link svg {

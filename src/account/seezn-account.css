@@ -672,6 +672,8 @@ option {
     .sz-account-nav-list {
         display: none;
         width: 100%;
+        max-height: 60vh;
+        overflow-y: auto;
         flex-direction: column;
         align-items: stretch;
         padding: 6px 0 4px;
@@ -683,8 +685,11 @@ option {
 
     .sz-account-nav-item {
         width: 100%;
+        min-height: 42px;
         justify-content: flex-start;
         border-radius: 10px;
+        padding: 9px 12px;
+        font-size: 0.9375rem;
     }
 
     .sz-account-nav-group .sz-account-nav-submenu {

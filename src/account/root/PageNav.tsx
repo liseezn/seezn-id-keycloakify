@@ -147,16 +147,6 @@ export const PageNav = () => {
                         id="sz-account-nav-list"
                         className={`sz-account-nav-list${isMenuOpen ? " is-open" : ""}`}
                     >
-                        <li>
-                            <a
-                                className="sz-account-nav-item"
-                                href="/"
-                                onClick={closeAll}
-                            >
-                                <Home size={16} />
-                                <span>{zh ? "首页" : "Home"}</span>
-                            </a>
-                        </li>
                         {visibleItems
                             ?.filter(menuItem => menuItem.label !== "accountSecurity")
                             .map(menuItem => {

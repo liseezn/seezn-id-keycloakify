@@ -97,7 +97,7 @@ test.describe("authentication", () => {
         await expect(page.locator('.sz-account-footer a[href="/privacy.html"]')).toBeVisible();
         await expect(page.locator('.sz-account-footer a[href="/terms.html"]')).toBeVisible();
         await expect(page.locator('.sz-account-footer a[href="/"]')).toBeVisible();
-        await expect(page.locator('.sz-account-nav a[href="/"]')).toBeVisible();
+        await expect(page.locator(".sz-account-brand")).toHaveAttribute("href", "/");
         expect(await page.locator(".sz-account-nav-item").count()).toBeGreaterThan(2);
         expect(await page.locator(".pf-v5-c-page__sidebar").count()).toBe(0);
 
