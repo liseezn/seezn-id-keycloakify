@@ -105,8 +105,9 @@ test.describe("authentication", () => {
         await expect(
             page.locator(".sz-account-menu-item").filter({ hasText: /Sign out|退出登录/ })
         ).toBeVisible();
+        await page.getByTestId("accountSecurity").click();
         await expect(
-            page.locator('a[href*="account-security/signing-in"]')
+            page.locator('.sz-account-nav a[href*="account-security/signing-in"]')
         ).toBeVisible();
 
         await page.setViewportSize({ width: 390, height: 844 });
