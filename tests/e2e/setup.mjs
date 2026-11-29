@@ -143,6 +143,9 @@ export default async function globalSetup() {
     if (realm.adminTheme !== "seezn-id") {
         problems.push(`adminTheme is "${realm.adminTheme}", expected "seezn-id"`);
     }
+    if (realm.emailTheme !== "seezn-id") {
+        problems.push(`emailTheme is "${realm.emailTheme}", expected "seezn-id"`);
+    }
     for (const locale of ["en", "zh-CN"]) {
         if (!(realm.supportedLocales ?? []).includes(locale)) {
             problems.push(`missing supported locale ${locale}`);

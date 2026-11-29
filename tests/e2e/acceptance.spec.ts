@@ -102,7 +102,12 @@ test.describe("authentication", () => {
         expect(await page.locator(".pf-v5-c-page__sidebar").count()).toBe(0);
 
         await page.locator(".sz-account-user summary").click();
-        await expect(page.locator(".sz-account-menu-item")).toContainText(/Sign out|退出登录/);
+        await expect(
+            page.locator(".sz-account-menu-item").filter({ hasText: /Sign out|退出登录/ })
+        ).toBeVisible();
+        await expect(
+            page.locator('a[href*="account-security/signing-in"]')
+        ).toBeVisible();
 
         await page.setViewportSize({ width: 390, height: 844 });
         expect(
