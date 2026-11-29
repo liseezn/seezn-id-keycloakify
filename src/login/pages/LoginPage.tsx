@@ -3,6 +3,7 @@ import Button from "@mui/material/Button";
 import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Link from "@mui/material/Link";
+import { Fingerprint } from "lucide-react";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
 import { useScript } from "keycloakify/login/pages/Login.useScript";
 import type { KcContext } from "../KcContext";
@@ -140,8 +141,6 @@ export default function LoginPage(props: Props) {
                 </form>
             ) : null}
 
-            {showSocial ? <SocialProviders providers={social?.providers ?? []} copy={copy} /> : null}
-
             {enableWebAuthnConditionalUI ? (
                 <>
                     <form id="webauth" action={url.loginAction} method="post">
@@ -171,11 +170,15 @@ export default function LoginPage(props: Props) {
                         variant="outlined"
                         fullWidth
                         className="sz-webauthn"
+                        startIcon={<Fingerprint size={18} />}
                     >
                         {msg("passkey-doAuthenticate")}
                     </Button>
                 </>
             ) : null}
+
+            {showSocial ? <SocialProviders providers={social?.providers ?? []} copy={copy} /> : null}
+
         </Template>
     );
 }

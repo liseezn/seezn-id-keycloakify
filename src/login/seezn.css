@@ -403,6 +403,10 @@ html.login-pf body.seezn-body {
     min-width: 0;
 }
 
+.sz-webauthn {
+    margin-top: 12px !important;
+}
+
 .sz-social {
     margin-top: 26px;
 }
