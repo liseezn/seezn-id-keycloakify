@@ -18,6 +18,18 @@ export const content: MenuItem[] = [
         isVisible: "isViewApplicationsEnabled"
     },
     {
+        label: "accountSecurity",
+        children: [
+            { label: "signingIn", path: "account-security/signing-in" },
+            { label: "deviceActivity", path: "account-security/device-activity" },
+            {
+                label: "linkedAccounts",
+                path: "account-security/linked-accounts",
+                isVisible: "isLinkedAccountsEnabled"
+            }
+        ]
+    },
+    {
         label: "groups",
         path: "groups",
         isVisible: "isViewGroupsEnabled"

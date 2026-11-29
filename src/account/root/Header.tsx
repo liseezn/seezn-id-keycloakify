@@ -55,7 +55,8 @@ function displayName(keycloak: ReturnType<typeof useEnvironment>["keycloak"]) {
 
 export const Header = () => {
     const { environment, keycloak } = useEnvironment<AccountEnvironment>();
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const zh = (i18n.language || "").toLowerCase().startsWith("zh");
 
     const logoUrl = environment.logoUrl ? environment.logoUrl : "/";
     const internalLogoHref = useHref(logoUrl);
@@ -65,6 +66,8 @@ export const Header = () => {
     const picture = keycloak.idTokenParsed?.picture;
     const initial = name.trim().charAt(0).toUpperCase() || "S";
     const accountBasePath = new URL(environment.baseUrl).pathname;
+    const linkedAccountsEnabled =
+        environment.features?.isLinkedAccountsEnabled === true;
     const closeMenu = () => {
         const menu = document.querySelector<HTMLDetailsElement>(".sz-account-user");
         if (menu) {
@@ -104,7 +107,7 @@ export const Header = () => {
                         <div className="sz-account-user-menu">
                             <span className="sz-account-menu-heading">
                                 <ShieldCheck size={15} aria-hidden="true" />
-                                {t("accountSecurity")}
+                                {zh ? "帐户安全" : t("accountSecurity")}
                             </span>
                             <a
                                 className="sz-account-menu-item"
@@ -112,7 +115,7 @@ export const Header = () => {
                                 onClick={closeMenu}
                             >
                                 <KeyRound size={16} aria-hidden="true" />
-                                {t("signingIn")}
+                                {zh ? "登陆凭证" : t("signingIn")}
                             </a>
                             <a
                                 className="sz-account-menu-item"
@@ -120,16 +123,18 @@ export const Header = () => {
                                 onClick={closeMenu}
                             >
                                 <Monitor size={16} aria-hidden="true" />
-                                {t("deviceActivity")}
+                                {zh ? "设备活动" : t("deviceActivity")}
                             </a>
-                            <a
-                                className="sz-account-menu-item"
-                                href={`${accountBasePath}account-security/linked-accounts`}
-                                onClick={closeMenu}
-                            >
-                                <Link2 size={16} aria-hidden="true" />
-                                {t("linkedAccounts")}
-                            </a>
+                            {linkedAccountsEnabled ? (
+                                <a
+                                    className="sz-account-menu-item"
+                                    href={`${accountBasePath}account-security/linked-accounts`}
+                                    onClick={closeMenu}
+                                >
+                                    <Link2 size={16} aria-hidden="true" />
+                                    {zh ? "已连接帐号" : t("linkedAccounts")}
+                                </a>
+                            ) : null}
                             <span className="sz-account-menu-separator" />
                             <button
                                 type="button"

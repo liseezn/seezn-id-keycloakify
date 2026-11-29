@@ -157,7 +157,9 @@ export const PageNav = () => {
                                 <span>{zh ? "首页" : "Home"}</span>
                             </a>
                         </li>
-                        {visibleItems?.map(menuItem => {
+                        {visibleItems
+                            ?.filter(menuItem => menuItem.label !== "accountSecurity")
+                            .map(menuItem => {
                             if ("children" in menuItem) {
                                 const children = menuItem.children.filter(child =>
                                     isVisible(child, context.environment)
