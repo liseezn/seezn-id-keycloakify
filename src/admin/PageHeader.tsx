@@ -10,6 +10,7 @@
 // @ts-nocheck
 
 import logoSvgUrl from "./assets/logo.svg";
+import { AdminTopNav } from "./AdminTopNav";
 import { KeycloakMasthead, useEnvironment, useHelp } from "../shared/keycloak-ui-shared";
 import { DropdownItem, Label, ToolbarItem } from "../shared/@patternfly/react-core";
 import { HelpIcon } from "../shared/@patternfly/react-icons";
@@ -118,6 +119,7 @@ export const Header = () => {
     const logoUrl = environment.logoUrl ? environment.logoUrl : url;
 
     return (
+        <div className="sz-admin-header-wrap">
         <KeycloakMasthead
             data-testid="page-header"
             keycloak={keycloak}
@@ -148,5 +150,7 @@ export const Header = () => {
                 </ToolbarItem>
             ]}
         />
+        <AdminTopNav />
+        </div>
     );
 };

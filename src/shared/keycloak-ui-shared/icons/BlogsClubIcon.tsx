@@ -4,10 +4,14 @@ import type { SVGProps } from "react";
 
 export function BlogsClubIcon({
     alt,
+    width = 18,
+    height = 18,
     ...props
 }: SVGProps<SVGSVGElement> & { alt?: string }) {
     return (
         <svg
+            width={width}
+            height={height}
             viewBox="0 0 1024 1024"
             role="img"
             aria-label={alt}

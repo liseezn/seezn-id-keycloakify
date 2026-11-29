@@ -11,7 +11,6 @@
 import type { MenuItem } from "../root/PageNav";
 
 export const content: MenuItem[] = [
-    { label: "personalInfo", path: "" },
     {
         label: "applications",
         path: "applications",
@@ -20,6 +19,7 @@ export const content: MenuItem[] = [
     {
         label: "accountSecurity",
         children: [
+            { label: "personalInfo", path: "" },
             { label: "signingIn", path: "account-security/signing-in" },
             { label: "deviceActivity", path: "account-security/device-activity" },
             {

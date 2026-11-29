@@ -147,9 +147,7 @@ export const PageNav = () => {
                         id="sz-account-nav-list"
                         className={`sz-account-nav-list${isMenuOpen ? " is-open" : ""}`}
                     >
-                        {visibleItems
-                            ?.filter(menuItem => menuItem.label !== "accountSecurity")
-                            .map(menuItem => {
+                        {visibleItems?.map(menuItem => {
                             if ("children" in menuItem) {
                                 const children = menuItem.children.filter(child =>
                                     isVisible(child, context.environment)

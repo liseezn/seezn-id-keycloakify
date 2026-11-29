@@ -59,6 +59,15 @@ body {
     background: var(--sz-muted-bg);
 }
 
+.keycloak__page_nav__nav .pf-v5-c-nav__group-title {
+    padding: 14px 16px 5px;
+    color: var(--sz-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
 .keycloak__page_nav__nav .pf-v5-c-nav__link.pf-m-current {
     background: var(--sz-muted-bg);
     color: var(--sz-accent);
@@ -165,5 +174,109 @@ body {
 @media (max-width: 768px) {
     .sz-admin-version-label {
         display: none;
+    }
+}
+
+
+/* ---------- admin top navigation (same logic as account center) ---------- */
+
+.sz-admin-header-wrap {
+    width: 100%;
+}
+
+.sz-admin-topnav {
+    width: 100%;
+    border-top: 1px solid var(--sz-border);
+    background: var(--sz-surface);
+}
+
+.sz-admin-topnav-inner {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 6px 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.sz-admin-topnav-inner::-webkit-scrollbar {
+    display: none;
+}
+
+.sz-admin-topnav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: var(--sz-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.sz-admin-topnav-link:hover,
+.sz-admin-topnav-link.is-active {
+    background: var(--sz-muted-bg);
+    color: var(--sz-text);
+}
+
+.sz-admin-topnav-more {
+    position: relative;
+    flex: none;
+}
+
+.sz-admin-topnav-more summary {
+    list-style: none;
+}
+
+.sz-admin-topnav-more summary::-webkit-details-marker {
+    display: none;
+}
+
+.sz-admin-topnav-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 60;
+    display: grid;
+    min-width: 230px;
+    padding: 6px;
+    border: 1px solid var(--sz-border);
+    border-radius: 12px;
+    background: var(--sz-surface);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+.sz-admin-topnav-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: var(--sz-text);
+    font-size: 0.8125rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sz-admin-topnav-menu-item:hover,
+.sz-admin-topnav-menu-item.is-active {
+    background: var(--sz-muted-bg);
+    color: var(--sz-accent);
+}
+
+@media (max-width: 900px) {
+    .sz-admin-topnav-inner {
+        padding: 6px 12px;
+    }
+
+    .sz-admin-topnav-link span {
+        font-size: 0.75rem;
     }
 }
