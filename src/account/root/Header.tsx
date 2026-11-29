@@ -9,7 +9,7 @@
 
 // @ts-nocheck
 
-import { ChevronDown, LogOut } from "lucide-react";
+import { ChevronDown, KeyRound, Link2, LogOut, Monitor, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useHref } from "react-router-dom";
 
@@ -64,6 +64,13 @@ export const Header = () => {
     const name = displayName(keycloak);
     const picture = keycloak.idTokenParsed?.picture;
     const initial = name.trim().charAt(0).toUpperCase() || "S";
+    const accountBasePath = new URL(environment.baseUrl).pathname;
+    const closeMenu = () => {
+        const menu = document.querySelector<HTMLDetailsElement>(".sz-account-user");
+        if (menu) {
+            menu.open = false;
+        }
+    };
 
     return (
         <div className="sz-account-header">
@@ -95,6 +102,35 @@ export const Header = () => {
                             <ChevronDown size={15} aria-hidden="true" />
                         </summary>
                         <div className="sz-account-user-menu">
+                            <span className="sz-account-menu-heading">
+                                <ShieldCheck size={15} aria-hidden="true" />
+                                {t("accountSecurity")}
+                            </span>
+                            <a
+                                className="sz-account-menu-item"
+                                href={`${accountBasePath}account-security/signing-in`}
+                                onClick={closeMenu}
+                            >
+                                <KeyRound size={16} aria-hidden="true" />
+                                {t("signingIn")}
+                            </a>
+                            <a
+                                className="sz-account-menu-item"
+                                href={`${accountBasePath}account-security/device-activity`}
+                                onClick={closeMenu}
+                            >
+                                <Monitor size={16} aria-hidden="true" />
+                                {t("deviceActivity")}
+                            </a>
+                            <a
+                                className="sz-account-menu-item"
+                                href={`${accountBasePath}account-security/linked-accounts`}
+                                onClick={closeMenu}
+                            >
+                                <Link2 size={16} aria-hidden="true" />
+                                {t("linkedAccounts")}
+                            </a>
+                            <span className="sz-account-menu-separator" />
                             <button
                                 type="button"
                                 className="sz-account-menu-item"
