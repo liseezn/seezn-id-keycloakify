@@ -77,7 +77,7 @@ sha256sum seezn-id-theme.jar
 1.0.11 的 SHA256：
 
 ```text
-148e59e36ea8b726fd57bf7bb3675d5ef86ad8bc584bbe18d64069dc32b50164
+e108b7870f48d1d089497778e202922977af08f506119428bab6a5f320cd3637
 ```
 
 检查是文件而不是目录：
