@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SeeZn ID 1.2.0 · 玻璃品牌色预览</title>
+<style>
+  :root {
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Inter, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: #0d1117;
+    color: #e6edf3;
+    -webkit-font-smoothing: antialiased;
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 22px;
+    background: rgba(13,17,23,.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .toolbar h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  .toolbar .note { font-size: 12px; color: #9aa4b2; }
+  .toolbar button {
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.06);
+    color: #e6edf3;
+    padding: 8px 14px; border-radius: 999px; font-size: 13px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+  @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; } }
+
+  .scheme {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    min-height: 620px;
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(1200px 500px at 15% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+      linear-gradient(160deg, var(--bg1), var(--bg2) 50%, var(--bg3));
+    color: var(--ink);
+    transition: background .4s ease, color .4s ease;
+    outline: 1px solid var(--glass-brd);
+  }
+  .scheme-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+  }
+  .scheme-head .name { font-weight: 700; font-size: 15px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 11px; border-radius: 999px;
+    background: var(--glass); border: 1px solid var(--glass-brd);
+    backdrop-filter: blur(16px) saturate(160%);
+    font-size: 12px; color: var(--muted);
+  }
+  .chip i { width: 12px; height: 12px; border-radius: 4px; background: var(--accent); }
+  .stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    width: 100%; max-width: 360px;
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border: 1px solid var(--glass-brd);
+    border-radius: 22px;
+    padding: 26px 24px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.14);
+  }
+  .wordmark { font-size: 24px; font-weight: 800; letter-spacing: -.5px; }
+  .wordmark b { color: var(--accent); }
+  .sub { color: var(--muted); font-size: 13px; margin: 6px 0 18px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .field input {
+    width: 100%; padding: 11px 13px;
+    background: var(--glass); border: 1px solid var(--glass-brd);
+    border-radius: 12px; color: var(--ink); font-size: 14px; outline: none;
+    backdrop-filter: blur(10px);
+  }
+  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent); }
+  .btn {
+    width: 100%; margin-top: 6px; padding: 12px;
+    border: none; border-radius: 13px; cursor: pointer;
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #ffffff 20%));
+    color: #fff; font-size: 14px; font-weight: 700;
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .btn-ghost {
+    width: 100%; margin-top: 10px; padding: 11px;
+    background: var(--glass); border: 1px solid var(--glass-brd);
+    border-radius: 13px; cursor: pointer; color: var(--ink); font-size: 13px;
+    backdrop-filter: blur(10px);
+  }
+  .divider {
+    display: flex; align-items: center; gap: 10px; color: var(--muted);
+    font-size: 11px; margin: 16px 0 12px;
+  }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--glass-brd); }
+  .social { display: flex; gap: 8px; }
+  .social button {
+    flex: 1; padding: 10px 6px; font-size: 12px;
+    background: var(--glass); border: 1px solid var(--glass-brd);
+    border-radius: 12px; color: var(--ink); cursor: pointer;
+    backdrop-filter: blur(10px);
+  }
+  .foot { display: flex; justify-content: center; gap: 14px; margin-top: 16px; font-size: 11px; color: var(--muted); }
+  .foot a { color: var(--muted); text-decoration: none; }
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    padding: 12px 18px 18px;
+  }
+  .pill { padding: 7px 13px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-brd); backdrop-filter: blur(12px); font-size: 12px; }
+  .switch { position: relative; width: 42px; height: 24px; background: var(--glass-brd); border-radius: 999px; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); transition: .25s; }
+  .switch.on { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .switch.on::after { left: 21px; }
+  .check { width: 20px; height: 20px; border-radius: 7px; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+
+  /* per-scheme tokens */
+  .scheme-a { --accent:#5B8CFF; --bg1:#EAF1FF; --bg2:#DFEAFF; --bg3:#F6F9FF; --glass:rgba(255,255,255,.56); --glass-brd:rgba(255,255,255,.72); --ink:#16223A; --muted:#5A6B86; }
+  .scheme-b { --accent:#4F6DFF; --bg1:#E7ECFF; --bg2:#DCE4FF; --bg3:#F2F4FF; --glass:rgba(255,255,255,.56); --glass-brd:rgba(255,255,255,.72); --ink:#131B3D; --muted:#58648A; }
+  .scheme-c { --accent:#2FC1B4; --bg1:#E7F8F4; --bg2:#DEF4F0; --bg3:#F4FBF9; --glass:rgba(255,255,255,.56); --glass-brd:rgba(255,255,255,.72); --ink:#0E2621; --muted:#4F7169; }
+
+  body.dark .scheme-a { --bg1:#0B1220; --bg2:#101A2E; --bg3:#16223A; --glass:rgba(22,34,58,.55); --glass-brd:rgba(255,255,255,.13); --ink:#EAF1FF; --muted:#8DA2C0; }
+  body.dark .scheme-b { --bg1:#0A0F1E; --bg2:#0E1530; --bg3:#131B3D; --glass:rgba(19,27,61,.55); --glass-brd:rgba(255,255,255,.13); --ink:#E9EDFF; --muted:#8E99C8; }
+  body.dark .scheme-c { --bg1:#071712; --bg2:#0A1D18; --bg3:#0E2621; --glass:rgba(14,38,33,.55); --glass-brd:rgba(255,255,255,.13); --ink:#E4F6F2; --muted:#8FB8B0; }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <h1>SeeZn ID 1.2.0 · 玻璃品牌色预览（A / B / C）</h1>
+      <span class="note">预览用 CSS backdrop-filter 近似；正式版 login/站点采用 WebGL 玻璃。点右上角切换明暗。</span>
+    </div>
+    <button id="themeToggle">切换 暗色 / 亮色</button>
+  </div>
+  <div class="grid" id="grid"></div>
+
+<script>
+  const schemes = [
+    { key: "a", name: "A · Aurora Ice 极光冰", accent: "#5B8CFF", social: ["Google", "GitHub", "BlogsClub"] },
+    { key: "b", name: "B · Deep Cobalt 深钴蓝", accent: "#4F6DFF", social: ["Google", "GitHub", "BlogsClub"] },
+    { key: "c", name: "C · Frosted Mint 冰薄荷", accent: "#2FC1B4", social: ["Google", "GitHub", "BlogsClub"] }
+  ];
+
+  function card(s) {
+    const social = s.social.map(x => `<button>${x}</button>`).join("");
+    return `
+      <section class="scheme scheme-${s.key}">
+        <div class="scheme-head">
+          <span class="name">${s.name}</span>
+          <span class="chip"><i></i>${s.accent}</span>
+        </div>
+        <div class="stage">
+          <div class="card">
+            <div class="wordmark">SeeZn <b>ID</b></div>
+            <div class="sub">统一认证登录 · 玻璃主题预览</div>
+            <div class="field"><label>邮箱 / 用户名</label><input placeholder="you@example.com" /></div>
+            <div class="field"><label>密码</label><input type="password" placeholder="••••••••" /></div>
+            <button class="btn">登 录</button>
+            <button class="btn-ghost">🔑 使用通行密钥</button>
+            <div class="divider">或使用以下方式继续</div>
+            <div class="social">${social}</div>
+            <div class="foot"><a>隐私政策</a><a>服务条款</a><a>首页</a></div>
+          </div>
+        </div>
+        <div class="controls">
+          <span class="pill">Glass 按钮</span>
+          <span class="pill">通知</span>
+          <span class="switch on"></span>
+          <span class="check"></span>
+          <span class="pill" style="color:${s.accent}">● 强调色</span>
+        </div>
+      </section>`;
+  }
+
+  document.getElementById("grid").innerHTML = schemes.map(card).join("");
+
+  const toggle = document.getElementById("themeToggle");
+  let dark = false;
+  toggle.addEventListener("click", () => {
+    dark = !dark;
+    document.body.classList.toggle("dark", dark);
+    toggle.textContent = dark ? "切换 亮色 / 暗色" : "切换 暗色 / 亮色";
+  });
+</script>
+</body>
+</html>
