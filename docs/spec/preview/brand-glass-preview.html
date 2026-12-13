@@ -1,203 +1,717 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SeeZn ID 1.2.0 · 玻璃品牌色预览</title>
+<title>SeeZn ID · 登录（Lucian Glass 预览）</title>
 <style>
-  :root {
-    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Inter, sans-serif;
+  :root{
+    --page:#eef2f8;
+    --surface:#ffffff;
+    --ink:#1d1d1f;
+    --ink-2:#4b4b50;
+    --ink-3:#86868b;
+    --accent:#0066cc;
+    --accent-2:#2997ff;
+    --line:rgba(0,0,0,.09);
+    --glass:rgba(255,255,255,.56);
+    --glass-2:rgba(255,255,255,.42);
+    --glass-line:rgba(255,255,255,.86);
+    --drop:rgba(18,58,112,.22);
+    --mint:#1f9d55;
+    --danger:#d70015;
+    --radius:30px;
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","PingFang SC","Microsoft YaHei",sans-serif;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--font);
-    background: #0d1117;
-    color: #e6edf3;
-    -webkit-font-smoothing: antialiased;
+  html[data-theme="dark"]{
+    --page:#05070c;
+    --surface:#0e1117;
+    --ink:#f5f5f7;
+    --ink-2:#c7c7cc;
+    --ink-3:#8e8e93;
+    --accent:#2997ff;
+    --accent-2:#5ab0ff;
+    --line:rgba(255,255,255,.1);
+    --glass:rgba(22,26,34,.56);
+    --glass-2:rgba(22,26,34,.4);
+    --glass-line:rgba(255,255,255,.16);
+    --drop:rgba(0,0,0,.7);
   }
-  .toolbar {
-    position: sticky; top: 0; z-index: 20;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 14px 22px;
-    background: rgba(13,17,23,.8);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,.08);
+  *{box-sizing:border-box}
+  html,body{min-height:100%}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:var(--page);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
-  .toolbar h1 { font-size: 16px; margin: 0; font-weight: 600; }
-  .toolbar .note { font-size: 12px; color: #9aa4b2; }
-  .toolbar button {
-    cursor: pointer;
-    border: 1px solid rgba(255,255,255,.16);
-    background: rgba(255,255,255,.06);
-    color: #e6edf3;
-    padding: 8px 14px; border-radius: 999px; font-size: 13px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    padding: 20px;
-  }
-  @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; } }
-
-  .scheme {
-    position: relative;
-    border-radius: 22px;
-    overflow: hidden;
-    min-height: 620px;
-    display: flex; flex-direction: column;
+  /* 背景：真实玻璃需要背后有内容，这里是品牌蓝光晕 + 细网格 */
+  body::before{
+    content:"";
+    position:fixed; inset:-18%; z-index:-2;
     background:
-      radial-gradient(1200px 500px at 15% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
-      linear-gradient(160deg, var(--bg1), var(--bg2) 50%, var(--bg3));
-    color: var(--ink);
-    transition: background .4s ease, color .4s ease;
-    outline: 1px solid var(--glass-brd);
+      radial-gradient(680px 460px at 14% 20%, color-mix(in srgb,var(--accent) 42%,transparent), transparent 64%),
+      radial-gradient(560px 420px at 86% 10%, color-mix(in srgb,var(--accent-2) 36%,transparent), transparent 64%),
+      radial-gradient(820px 560px at 70% 94%, color-mix(in srgb,#7aa7ff 30%,transparent), transparent 62%),
+      radial-gradient(420px 320px at 46% 46%, color-mix(in srgb,#9fd0ff 26%,transparent), transparent 66%);
+    filter:blur(52px);
+    pointer-events:none;
   }
-  .scheme-head {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 18px;
+  body::after{
+    content:"";
+    position:fixed; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb,var(--ink) 7%,transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb,var(--ink) 7%,transparent) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at 50% 40%, #000 0%, transparent 72%);
+    opacity:.5;
+    pointer-events:none;
   }
-  .scheme-head .name { font-weight: 700; font-size: 15px; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 5px 11px; border-radius: 999px;
-    background: var(--glass); border: 1px solid var(--glass-brd);
-    backdrop-filter: blur(16px) saturate(160%);
-    font-size: 12px; color: var(--muted);
+  .site-head{
+    width:min(1120px,100%); margin:0 auto; padding:22px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
   }
-  .chip i { width: 12px; height: 12px; border-radius: 4px; background: var(--accent); }
-  .stage {
-    flex: 1; display: flex; align-items: center; justify-content: center;
-    padding: 20px;
+  .brand{font-size:20px; font-weight:800; letter-spacing:-.6px; color:var(--ink); text-decoration:none}
+  .brand b{color:var(--accent)}
+  .head-actions{display:flex; align-items:center; gap:8px}
+  .icon-btn{
+    width:38px; height:38px; display:grid; place-items:center;
+    border:1px solid var(--line); border-radius:12px; background:var(--glass-2);
+    color:var(--ink); cursor:pointer; backdrop-filter:blur(14px);
   }
-  .card {
-    width: 100%; max-width: 360px;
-    background: var(--glass);
-    backdrop-filter: blur(22px) saturate(170%);
-    -webkit-backdrop-filter: blur(22px) saturate(170%);
-    border: 1px solid var(--glass-brd);
-    border-radius: 22px;
-    padding: 26px 24px;
-    box-shadow: 0 24px 70px rgba(0,0,0,.14);
-  }
-  .wordmark { font-size: 24px; font-weight: 800; letter-spacing: -.5px; }
-  .wordmark b { color: var(--accent); }
-  .sub { color: var(--muted); font-size: 13px; margin: 6px 0 18px; }
-  .field { margin-bottom: 12px; }
-  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-  .field input {
-    width: 100%; padding: 11px 13px;
-    background: var(--glass); border: 1px solid var(--glass-brd);
-    border-radius: 12px; color: var(--ink); font-size: 14px; outline: none;
-    backdrop-filter: blur(10px);
-  }
-  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent); }
-  .btn {
-    width: 100%; margin-top: 6px; padding: 12px;
-    border: none; border-radius: 13px; cursor: pointer;
-    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #ffffff 20%));
-    color: #fff; font-size: 14px; font-weight: 700;
-    box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 45%, transparent);
-  }
-  .btn-ghost {
-    width: 100%; margin-top: 10px; padding: 11px;
-    background: var(--glass); border: 1px solid var(--glass-brd);
-    border-radius: 13px; cursor: pointer; color: var(--ink); font-size: 13px;
-    backdrop-filter: blur(10px);
-  }
-  .divider {
-    display: flex; align-items: center; gap: 10px; color: var(--muted);
-    font-size: 11px; margin: 16px 0 12px;
-  }
-  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--glass-brd); }
-  .social { display: flex; gap: 8px; }
-  .social button {
-    flex: 1; padding: 10px 6px; font-size: 12px;
-    background: var(--glass); border: 1px solid var(--glass-brd);
-    border-radius: 12px; color: var(--ink); cursor: pointer;
-    backdrop-filter: blur(10px);
-  }
-  .foot { display: flex; justify-content: center; gap: 14px; margin-top: 16px; font-size: 11px; color: var(--muted); }
-  .foot a { color: var(--muted); text-decoration: none; }
-  .controls {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-    padding: 12px 18px 18px;
-  }
-  .pill { padding: 7px 13px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-brd); backdrop-filter: blur(12px); font-size: 12px; }
-  .switch { position: relative; width: 42px; height: 24px; background: var(--glass-brd); border-radius: 999px; }
-  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); transition: .25s; }
-  .switch.on { background: color-mix(in srgb, var(--accent) 35%, transparent); }
-  .switch.on::after { left: 21px; }
-  .check { width: 20px; height: 20px; border-radius: 7px; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .icon-btn:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+  .icon-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 
-  /* per-scheme tokens */
-  .scheme-a { --accent:#5B8CFF; --bg1:#EAF1FF; --bg2:#DFEAFF; --bg3:#F6F9FF; --glass:rgba(255,255,255,.56); --glass-brd:rgba(255,255,255,.72); --ink:#16223A; --muted:#5A6B86; }
-  .scheme-b { --accent:#4F6DFF; --bg1:#E7ECFF; --bg2:#DCE4FF; --bg3:#F2F4FF; --glass:rgba(255,255,255,.56); --glass-brd:rgba(255,255,255,.72); --ink:#131B3D; --muted:#58648A; }
-  .scheme-c { --accent:#2FC1B4; --bg1:#E7F8F4; --bg2:#DEF4F0; --bg3:#F4FBF9; --glass:rgba(255,255,255,.56); --glass-brd:rgba(255,255,255,.72); --ink:#0E2621; --muted:#4F7169; }
+  /* ---------- Lucian #267 语言切换 ---------- */
+  .u267{position:relative}
+  .u267-gb{
+    display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 12px;
+    border:1px solid var(--line); border-radius:12px; background:var(--glass-2);
+    color:var(--ink); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer;
+    backdrop-filter:blur(14px);
+  }
+  .u267-gb svg{width:15px; height:15px}
+  .u267-dd{
+    position:absolute; right:0; top:44px; width:160px; padding:5px; z-index:30;
+    border-radius:14px; background:var(--surface); border:1px solid var(--line);
+    box-shadow:0 18px 40px -16px var(--drop);
+    transform-origin:90% 0; transform:scale(.94) translateY(-4px); opacity:0; pointer-events:none;
+    transition:transform .25s cubic-bezier(.3,1.5,.5,1), opacity .15s;
+  }
+  .u267.is-open .u267-dd{transform:none; opacity:1; pointer-events:auto}
+  .u267-op{
+    display:flex; align-items:center; gap:8px; width:100%; height:34px; padding:0 9px;
+    border:0; border-radius:9px; background:none; color:var(--ink);
+    font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; text-align:left;
+  }
+  .u267-op:hover{background:var(--glass-2)}
+  .u267-op svg{margin-left:auto; width:13px; height:13px; color:var(--mint); opacity:0}
+  .u267-op.is-on svg{opacity:1}
 
-  body.dark .scheme-a { --bg1:#0B1220; --bg2:#101A2E; --bg3:#16223A; --glass:rgba(22,34,58,.55); --glass-brd:rgba(255,255,255,.13); --ink:#EAF1FF; --muted:#8DA2C0; }
-  body.dark .scheme-b { --bg1:#0A0F1E; --bg2:#0E1530; --bg3:#131B3D; --glass:rgba(19,27,61,.55); --glass-brd:rgba(255,255,255,.13); --ink:#E9EDFF; --muted:#8E99C8; }
-  body.dark .scheme-c { --bg1:#071712; --bg2:#0A1D18; --bg3:#0E2621; --glass:rgba(14,38,33,.55); --glass-brd:rgba(255,255,255,.13); --ink:#E4F6F2; --muted:#8FB8B0; }
+  /* ---------- 玻璃登录卡（#001 的玻璃配方） ---------- */
+  .stage{max-width:1160px; margin:0 auto; min-height:calc(100vh - 150px); padding:18px 24px 46px}
+  .layout{display:grid; grid-template-columns:1.02fr .98fr; gap:54px; align-items:center; min-height:calc(100vh - 210px)}
+  .hero{max-width:540px}
+  .hero-badge{display:inline-flex; align-items:center; gap:7px; padding:6px 11px; border-radius:999px;
+    font-size:11px; font-weight:750; letter-spacing:.02em; color:var(--ink-2);
+    border:1px solid var(--line); background:var(--glass-2); backdrop-filter:blur(14px)}
+  .hero-badge i{width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+  .hero h1{margin:18px 0 14px; font-size:clamp(34px,4.3vw,54px); line-height:1.06; letter-spacing:-1.8px; font-weight:820}
+  .hero h1 em{font-style:normal; color:var(--accent); white-space:nowrap}
+  .hero p{margin:0; max-width:440px; font-size:14.5px; line-height:1.75; color:var(--ink-3)}
+  .features{list-style:none; margin:30px 0 0; padding:0; display:flex; flex-direction:column; gap:14px}
+  .feature{display:flex; gap:12px; align-items:flex-start}
+  .feature .fic{width:34px; height:34px; flex:none; display:grid; place-items:center; border-radius:11px;
+    color:var(--accent); background:var(--glass-2); border:1px solid var(--line); backdrop-filter:blur(12px)}
+  .feature .fic svg{width:16px; height:16px}
+  .feature b{display:block; font-size:13.5px; font-weight:750; color:var(--ink); margin-bottom:2px}
+  .feature small{display:block; font-size:12px; line-height:1.5; color:var(--ink-3)}
+  .hero-note{margin-top:28px; font-size:11px; color:var(--ink-3); display:flex; align-items:center; gap:8px}
+  .hero-note span{display:inline-flex; align-items:center; gap:5px}
+  .login-col{display:flex; justify-content:flex-end}
+  .grain{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .glass-card{
+    position:relative; isolation:isolate; overflow:hidden;
+    width:100%; max-width:420px; padding:28px 28px 20px;
+    border-radius:var(--radius);
+    --g1:rgba(255,255,255,.56); --g2:rgba(255,255,255,.16); --g3:rgba(255,255,255,.42);
+    --hi:rgba(255,255,255,.98); --rim:rgba(255,255,255,.9);
+    background:linear-gradient(150deg,var(--g1),var(--g2) 58%,var(--g3));
+    backdrop-filter:blur(32px) saturate(210%);
+    -webkit-backdrop-filter:blur(32px) saturate(210%);
+    box-shadow:
+      inset 0 2px 0 var(--hi),
+      inset 0 -26px 44px -30px var(--hi),
+      inset 0 0 0 1px var(--rim),
+      inset 0 0 40px -18px rgba(255,255,255,.55),
+      0 40px 90px -40px var(--drop),
+      0 10px 28px -16px var(--drop);
+    transition:background .35s ease, box-shadow .35s ease;
+  }
+  html[data-theme="dark"] .glass-card{
+    --g1:rgba(255,255,255,.14); --g2:rgba(255,255,255,.02); --g3:rgba(255,255,255,.07);
+    --hi:rgba(255,255,255,.42); --rim:rgba(255,255,255,.16);
+    box-shadow:
+      inset 0 2px 0 var(--hi),
+      inset 0 -26px 44px -30px rgba(255,255,255,.18),
+      inset 0 0 0 1px var(--rim),
+      0 40px 90px -40px var(--drop),
+      0 10px 28px -16px var(--drop);
+  }
+  .glass-card .orbs{position:absolute; inset:-10%; z-index:0; pointer-events:none; filter:blur(38px); opacity:.85}
+  .glass-card .orbs i{position:absolute; border-radius:50%}
+  .glass-card .orbs i:nth-child(1){width:280px; height:240px; left:-70px; top:40px; background:color-mix(in srgb,var(--accent) 40%,transparent)}
+  .glass-card .orbs i:nth-child(2){width:240px; height:220px; right:-60px; top:180px; background:color-mix(in srgb,#5ab0ff 34%,transparent)}
+  .glass-card .orbs i:nth-child(3){width:220px; height:180px; left:120px; bottom:-40px; background:color-mix(in srgb,#8fd7ff 28%,transparent)}
+  html[data-theme="dark"] .glass-card .orbs{opacity:.55}
+  .glass-card::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:190px;
+    pointer-events:none; z-index:0; filter:blur(2px);
+    background:radial-gradient(130% 85% at 50% -18%,rgba(255,255,255,.55),transparent 70%);
+  }
+  html[data-theme="dark"] .glass-card::before{background:radial-gradient(130% 85% at 50% -18%,rgba(255,255,255,.18),transparent 70%)}
+  .glass-card::after{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:0;
+    opacity:0; transition:opacity .35s ease;
+    background:radial-gradient(300px 200px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.5),transparent 68%);
+  }
+  html[data-theme="dark"] .glass-card::after{background:radial-gradient(300px 200px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.2),transparent 68%)}
+  .glass-card:hover::after{opacity:1}
+  .glass-card > *{position:relative; z-index:1}
+  .glass-card.shake{animation:card-no .5s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes card-no{15%{transform:translateX(-8px) rotate(-.5deg)}30%{transform:translateX(7px) rotate(.4deg)}45%{transform:translateX(-5px)}60%{transform:translateX(3px)}75%{transform:translateX(-1px)}}
+
+  .wordmark{font-size:22px; font-weight:800; letter-spacing:-.6px}
+  .wordmark b{color:var(--accent)}
+  .kicker{display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:5px 10px; border-radius:999px;
+    font-size:11px; font-weight:700; color:var(--ink-3); background:var(--glass-2); border:1px solid var(--line)}
+  .kicker i{width:6px; height:6px; border-radius:50%; background:var(--mint); display:inline-block}
+  h1{font-size:27px; line-height:1.18; margin:14px 0 6px; letter-spacing:-.7px}
+  .sub{margin:0 0 22px; font-size:13.5px; line-height:1.55; color:var(--ink-3)}
+
+  .field-label{display:block; font-size:12.5px; font-weight:700; color:var(--ink-2); margin:0 0 6px}
+  .field{
+    display:flex; align-items:center; height:50px; margin-bottom:13px;
+    border-radius:14px; background:var(--glass-2);
+    box-shadow:inset 0 0 0 1px var(--line);
+    transition:box-shadow .25s, background .25s;
+  }
+  .field:focus-within{background:var(--glass); box-shadow:inset 0 0 0 1.5px var(--accent),0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+  .field.bad{box-shadow:inset 0 0 0 1.5px var(--danger)}
+  .field input{flex:1; min-width:0; height:100%; border:0; outline:none; background:none; padding:0 15px; color:var(--ink); font:inherit; font-size:14.5px; font-weight:600}
+  .field input::placeholder{color:var(--ink-3); font-weight:500}
+  .eye{width:44px; height:44px; margin-right:3px; border:0; border-radius:12px; background:none; color:var(--ink-3); display:grid; place-items:center; cursor:pointer}
+  .eye:hover{color:var(--ink)}
+  .eye svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .eye .lid{transform-origin:12px 12px; transition:transform .35s cubic-bezier(.34,1.45,.64,1)}
+  .eye[aria-pressed="true"] .lid{transform:scaleY(.5)}
+  .error{display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s ease; margin:-4px 0 2px}
+  .error span{overflow:hidden; min-height:0; font-size:12px; font-weight:650; color:var(--danger)}
+  .error.on{grid-template-rows:1fr}
+  .error.on span{padding-bottom:6px}
+  .row{display:flex; justify-content:flex-end; margin:0 0 10px}
+  .row a{font-size:12px; font-weight:700; color:var(--accent); text-decoration:none}
+  .row a:hover{text-decoration:underline}
+
+  /* ---------- Lucian #001 液态玻璃按钮 ---------- */
+  .u001{position:relative; display:flex; justify-content:center; width:100%; isolation:isolate}
+  .u001-btn{
+    position:relative; display:block; width:100%; height:54px; padding:0; border:0;
+    border-radius:999px; overflow:hidden; isolation:isolate; color:var(--ink);
+    background:
+      linear-gradient(150deg,
+        color-mix(in srgb,var(--accent) 16%,rgba(255,255,255,.64)),
+        rgba(255,255,255,.16) 58%,
+        color-mix(in srgb,var(--accent) 12%,rgba(255,255,255,.4)));
+    -webkit-backdrop-filter:blur(20px) saturate(200%);
+    backdrop-filter:blur(20px) saturate(200%);
+    box-shadow:
+      inset 0 1.5px 0 var(--hi),
+      inset 0 -10px 18px -13px var(--hi),
+      inset 0 0 0 1px var(--rim),
+      0 20px 40px -20px var(--drop);
+    transition:width .6s cubic-bezier(.2,.8,.2,1), border-radius .6s cubic-bezier(.34,1.45,.64,1), box-shadow .5s, transform .3s cubic-bezier(.34,1.45,.64,1);
+    cursor:pointer;
+  }
+  html[data-theme="dark"] .u001-btn{
+    background:
+      linear-gradient(150deg,
+        color-mix(in srgb,var(--accent) 26%,rgba(255,255,255,.10)),
+        rgba(255,255,255,.035) 58%,
+        color-mix(in srgb,var(--accent) 16%,rgba(255,255,255,.06)));
+    box-shadow:
+      inset 0 1.5px 0 rgba(255,255,255,.42),
+      inset 0 0 0 1px rgba(255,255,255,.18),
+      inset 0 -12px 20px -14px rgba(255,255,255,.18),
+      0 20px 40px -22px rgba(0,0,0,.8);
+  }
+  .u001-btn:hover{transform:translateY(-1px)}
+  .u001-btn:active{transform:scale(.985,.96)}
+  .u001-btn:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .u001-btn::before{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:0; background:radial-gradient(120% 110% at 50% -30%,rgba(255,255,255,.55),transparent 62%)}
+  .u001-btn::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .35s; background:radial-gradient(180px 80px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.45),transparent 70%)}
+  .u001-btn:hover::after{opacity:1}
+  .u001-sheen{position:absolute; top:-40%; bottom:-40%; left:0; width:38%; pointer-events:none; background:linear-gradient(100deg,transparent,rgba(255,255,255,.5) 50%,transparent); transform:translateX(-160%) skewX(-12deg); transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+  .u001-btn:hover .u001-sheen{transform:translateX(320%) skewX(-12deg)}
+  .u001-txt,.u001-done{position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; gap:9px; font-size:15.5px; font-weight:760; letter-spacing:-.2px; transition:opacity .3s, transform .5s, filter .35s}
+  .u001-done{opacity:0; transform:translateY(12px); filter:blur(4px)}
+  .u001-done b{width:26px; height:26px; border-radius:50%; display:grid; place-items:center; background:var(--mint); color:#fff}
+  .u001-done svg{width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round}
+  .u001-spin{position:absolute; left:50%; top:50%; z-index:2; width:26px; height:26px; margin:-13px 0 0 -13px; opacity:0; transform:scale(.5); transition:opacity .3s, transform .5s}
+  .u001-spin svg{width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; animation:u001-rot 1s linear infinite}
+  @keyframes u001-rot{to{transform:rotate(360deg)}}
+  .u001[data-state="load"] .u001-btn{width:54px; border-radius:50%; cursor:progress}
+  .u001[data-state="load"] .u001-txt{opacity:0; transform:translateY(-10px); filter:blur(4px)}
+  .u001[data-state="load"] .u001-spin{opacity:1; transform:none}
+  .u001[data-state="ok"] .u001-btn{width:54px; border-radius:50%; box-shadow:inset 0 1.5px 0 var(--hi),inset 0 0 0 1px var(--rim),0 20px 40px -20px var(--drop),0 0 46px -6px color-mix(in srgb,var(--mint) 60%,transparent)}
+  .u001[data-state="ok"] .u001-txt{opacity:0; transform:translateY(-10px); filter:blur(4px)}
+  .u001[data-state="ok"] .u001-done{opacity:1; transform:none; filter:none}
+
+  /* ---------- Lucian #407 Passkey ---------- */
+  .u407{position:relative; display:flex; justify-content:center; margin-top:12px}
+  .u407-b{
+    --ux-ink:var(--ink); --ux-surface:var(--surface); --ux-line-2:var(--line);
+    --ux-ink-3:var(--ink-3); --ux-accent:var(--accent); --ux-mint:var(--mint);
+    position:relative; display:grid; grid-template:minmax(0,1fr)/minmax(0,1fr); place-items:center;
+    overflow:clip; width:100%; height:48px; padding:0; border:0; border-radius:14px;
+    background:var(--glass-2); color:var(--ink); font:inherit; font-size:13.5px; font-weight:650;
+    box-shadow:inset 0 0 0 1px var(--line);
+    transition:width .55s cubic-bezier(.34,1.45,.64,1), height .55s, border-radius .5s, background .3s, color .3s, box-shadow .3s;
+  }
+  .u407-b:hover{background:var(--glass)}
+  .u407-b:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .u407-b>*{grid-area:1/1}
+  .u407-t{padding-left:28px; white-space:nowrap; transition:opacity .2s, transform .4s, filter .2s}
+  .u407-fp{width:56px; height:56px; overflow:visible; transform:translate(var(--fx,-46px),1px) scale(.34); transition:transform .55s cubic-bezier(.34,1.45,.64,1), opacity .25s}
+  .u407-fp path{fill:none; stroke:currentColor; stroke-width:3.3; stroke-linecap:round; stroke-dasharray:1; transition:stroke-width .4s}
+  .u407-fp .ac path{stroke:var(--accent)}
+  .u407-fp .cr{transform:translateY(-58px)}
+  .u407-fp .sl{opacity:0}
+  .u407-fp .sl rect:last-child{fill:var(--accent)}
+  .u407-fp stop{stop-color:var(--accent)}
+  .u407.is-scan .u407-b{width:110px; height:110px; border-radius:32px; background:var(--surface); color:var(--ink-3); box-shadow:inset 0 0 0 1px var(--line),0 18px 40px -22px var(--drop); cursor:default}
+  .u407.is-scan .u407-t{opacity:0; transform:scale(.9); filter:blur(2px)}
+  .u407.is-scan .u407-fp{transform:none}
+  .u407.is-scan .u407-fp path{stroke-width:2.6; animation:u407-draw .6s ease backwards; animation-delay:calc(.12s + var(--i) * 65ms)}
+  .u407.is-scan .u407-fp .cr{animation:u407-sweep 1.15s cubic-bezier(.45,0,.4,1) .7s forwards}
+  .u407.is-scan .u407-fp .sl{animation:u407-line 1.15s cubic-bezier(.45,0,.4,1) .7s forwards}
+  @keyframes u407-draw{from{stroke-dashoffset:1}}
+  @keyframes u407-sweep{to{transform:translateY(0)}}
+  @keyframes u407-line{0%{opacity:0;transform:translateY(2px)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateY(50px)}}
+  .u407-ck{width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; opacity:0; transform:scale(.4); transition:opacity .2s, transform .5s}
+  .u407-ck path{stroke-dasharray:24; stroke-dashoffset:24; transition:stroke-dashoffset .4s .15s}
+  .u407.is-scan.is-ok .u407-b{width:68px; height:68px; border-radius:50%; background:var(--mint); color:#fff; box-shadow:0 14px 30px -18px var(--mint)}
+  .u407.is-ok .u407-fp{opacity:0; transform:scale(.5)}
+  .u407.is-ok .u407-ck{opacity:1; transform:none}
+  .u407.is-ok .u407-ck path{stroke-dashoffset:0}
+
+  /* ---------- 分隔与社交 ---------- */
+  .divider{display:flex; align-items:center; gap:10px; margin:18px 0 12px; font-size:11px; color:var(--ink-3)}
+  .divider::before,.divider::after{content:""; flex:1; height:1px; background:var(--line)}
+  .social{display:flex; flex-direction:column; gap:8px}
+  .social-btn{
+    position:relative; display:flex; align-items:center; justify-content:center; gap:9px;
+    width:100%; height:44px; padding:0 14px; border-radius:12px;
+    border:1px solid var(--line); background:var(--glass-2); color:var(--ink);
+    font:inherit; font-size:13.5px; font-weight:650; cursor:pointer;
+    transition:transform .45s cubic-bezier(.34,1.45,.64,1), opacity .25s, background .2s, border-color .2s;
+  }
+  .social-btn:hover{background:var(--glass); border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+  .social-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .social-btn .ic{display:grid; place-items:center; width:18px; height:18px; flex:none}
+  .social-btn .ic svg{width:18px; height:18px}
+  .social-btn .ss{display:none; align-items:center; gap:8px}
+  .social-btn .ss i{width:14px; height:14px; border-radius:50%; border:2px solid currentColor; border-right-color:transparent; animation:soc-spin .7s linear infinite}
+  @keyframes soc-spin{to{transform:rotate(360deg)}}
+  .social-btn.busy .tx{display:none}
+  .social-btn.busy .ss{display:inline-flex}
+  .social-btn.busy{opacity:1; transform:scale(1.01)}
+  .social-btn.dim{opacity:0; transform:scale(.94); pointer-events:none; height:0; border:0; padding:0; margin:0; overflow:hidden}
+  .social-btn.ok{border-color:var(--mint); color:var(--mint)}
+  .social-btn.ok .ss{display:inline-flex}
+  .social-btn.ok .ss i{display:none}
+
+  .card-foot{display:flex; justify-content:center; gap:14px; margin-top:18px; font-size:11px; color:var(--ink-3)}
+  .card-foot a{color:var(--ink-3); text-decoration:none}
+  .card-foot a:hover{color:var(--accent)}
+  .demo-hint{text-align:center; margin:10px 0 0; font-size:10.5px; color:var(--ink-3); opacity:.9}
+
+  .credit{width:min(1120px,100%); margin:0 auto; padding:8px 24px 26px; text-align:center; font-size:11px; color:var(--ink-3); line-height:1.7}
+  .credit a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--line)}
+  .credit a:hover{color:var(--accent)}
+
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(12px);
+    padding:10px 16px; border-radius:999px; background:var(--surface); border:1px solid var(--line);
+    color:var(--ink); font-size:12.5px; font-weight:650; box-shadow:0 14px 34px -16px var(--drop);
+    opacity:0; pointer-events:none; transition:opacity .25s, transform .35s; z-index:50;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:980px){
+    .layout{grid-template-columns:1fr; gap:26px; min-height:0; padding-top:6px}
+    .hero{max-width:none}
+    .hero h1{font-size:clamp(30px,7vw,40px); letter-spacing:-1.2px}
+    .hero h1 em{white-space:normal}
+    .hero p{font-size:13.5px}
+    .features{display:none}
+    .hero-note{display:none}
+    .login-col{justify-content:center}
+  }
+  @media (max-width:520px){
+    .site-head{padding:16px 16px}
+    .stage{padding:10px 14px 34px}
+    .glass-card{padding:22px 18px 16px; border-radius:26px}
+    .hero h1{font-size:28px}
+    .hero p{font-size:13px}
+    h1{font-size:24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important}
+  }
 </style>
 </head>
 <body>
-  <div class="toolbar">
-    <div>
-      <h1>SeeZn ID 1.2.0 · 玻璃品牌色预览（A / B / C）</h1>
-      <span class="note">预览用 CSS backdrop-filter 近似；正式版 login/站点采用 WebGL 玻璃。点右上角切换明暗。</span>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-head">
+    <a class="brand" href="#">SeeZn <b>ID</b></a>
+    <div class="head-actions">
+      <!-- Lucian #267 语言切换 -->
+      <div class="u267" id="locale">
+        <button type="button" class="u267-gb" aria-haspopup="listbox" aria-expanded="false">
+          <svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 7h11M7 1.5c1.8 1.6 1.8 9.4 0 11M7 1.5c-1.8 1.6-1.8 9.4 0 11" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span id="localeCode">中文</span>
+        </button>
+        <div class="u267-dd" role="listbox" aria-label="语言选择">
+          <button type="button" class="u267-op is-on" role="option" data-lang="zh">中文<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="u267-op" role="option" data-lang="en">English<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="切换明暗">
+        <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
     </div>
-    <button id="themeToggle">切换 暗色 / 亮色</button>
-  </div>
-  <div class="grid" id="grid"></div>
+  </header>
+
+  <main class="stage">
+    <div class="layout">
+      <section class="hero">
+        <span class="hero-badge"><i></i>SeeZn ID 1.2.0 · Liquid Glass</span>
+        <h1>一个账号，<br>访问所有 <em>SeeZn 应用</em>。</h1>
+        <p>统一认证、通行密钥、第三方登录，都在同一个入口完成。玻璃质感与交互来自 Lucian UX/UI Prompt 的真实组件。</p>
+        <ul class="features">
+          <li class="feature">
+            <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div><b>统一认证</b><small>一次登录，访问所有接入应用</small></div>
+          </li>
+          <li class="feature">
+            <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11a3 3 0 0 0-3 3c0 2 1.5 3.2 3 5 1.5-1.8 3-3 3-5a3 3 0 0 0-3-3z"/><path d="M7 8V6a5 5 0 0 1 10 0v2"/><path d="M4 13c0-1 .2-2 .5-3M20 13c0 4-3 6-8 8-5-2-8-4-8-8"/></svg></span>
+            <div><b>通行密钥</b><small>指纹、面容或设备 PIN，无需密码</small></div>
+          </li>
+          <li class="feature">
+            <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6"/><path d="M7.5 12.5l-2 2a3.5 3.5 0 0 0 5 5l2-2"/><path d="M16.5 11.5l2-2a3.5 3.5 0 0 0-5-5l-2 2"/></svg></span>
+            <div><b>第三方登录</b><small>Google、GitHub、BlogsClub 一次绑定</small></div>
+          </li>
+        </ul>
+        <div class="hero-note"><span>● 受 SeeZn 应用保护</span><span>·</span><span>MIT 组件预览</span></div>
+      </section>
+      <div class="login-col">
+    <section class="glass-card" id="glassCard">
+      <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wordmark">SeeZn <b>ID</b></div>
+      <span class="kicker"><i></i>统一认证</span>
+      <h1 id="title">欢迎回来</h1>
+      <p class="sub" id="subtitle">登录 SeeZn ID，继续访问你的应用。</p>
+
+      <form id="loginForm" novalidate>
+        <label class="field-label" for="email" id="emailLabel">邮箱或用户名</label>
+        <div class="field"><input id="email" name="email" type="text" autocomplete="username" placeholder="you@example.com" /></div>
+
+        <label class="field-label" for="password" id="pwLabel">密码</label>
+        <div class="field" id="pwField">
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="输入密码" />
+          <button type="button" class="eye" id="eye" aria-pressed="false" aria-label="显示密码">
+            <svg viewBox="0 0 24 24"><g class="lid"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></svg>
+          </button>
+        </div>
+        <div class="error" id="error"><span></span></div>
+        <div class="row"><a href="#" id="forgot">忘记密码？</a></div>
+
+        <!-- Lucian #001 液态玻璃按钮 -->
+        <div class="u001" id="glassBtn" data-state="idle">
+          <button class="u001-btn" type="submit" id="submitBtn">
+            <span class="u001-sheen" aria-hidden="true"></span>
+            <span class="u001-txt" id="submitText">登 录</span>
+            <span class="u001-spin" aria-hidden="true"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="10"/></svg></span>
+            <span class="u001-done" aria-hidden="true"><b><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4"/></svg></b></span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Lucian #407 Passkey -->
+      <div class="u407" id="passkey">
+        <button type="button" class="u407-b">
+          <span class="u407-t" id="passkeyText">使用通行密钥</span>
+          <svg class="u407-fp" viewBox="0 0 64 64" aria-hidden="true">
+            <defs><clipPath class="cp"><rect class="cr" x="0" y="0" width="64" height="66"/></clipPath><linearGradient class="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="0"/><stop offset="1" stop-opacity=".24"/></linearGradient></defs>
+            <g class="bs">
+              <path style="--i:0" pathLength="1" d="M28 37v-6a4 4 0 0 1 8 0v3.5c0 3-.6 5.8-1.8 8.3"/>
+              <path style="--i:1" pathLength="1" d="M22 46V31a10 10 0 0 1 20 0v2.5c0 5.6-1.1 10.6-3.2 15"/>
+              <path style="--i:2" pathLength="1" d="M16 41V31a16 16 0 0 1 32 0v1.5"/>
+              <path style="--i:3" pathLength="1" d="M47.8 38.5c-.4 4.6-1.5 8.8-3.2 12.6"/>
+              <path style="--i:4" pathLength="1" d="M10 36v-5a22 22 0 0 1 36.6-16.4"/>
+              <path style="--i:5" pathLength="1" d="M51.2 20.4A22 22 0 0 1 54 31v5"/>
+            </g>
+            <g class="ac"></g>
+            <g class="sl"><rect x="4" y="-14" width="56" height="14"/><rect x="4" y="-1" width="56" height="2" rx="1"/></g>
+          </svg>
+          <svg class="u407-ck" viewBox="0 0 30 30" aria-hidden="true"><path d="M7.5 15.5l5 5L22.5 10"/></svg>
+        </button>
+      </div>
+
+      <div class="divider" id="divider">或使用以下方式继续</div>
+
+      <!-- Lucian #402 社交登录（改为 SeeZn 的 provider） -->
+      <div class="social" id="social">
+        <button type="button" class="social-btn" data-provider="Google">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>
+          <span class="tx">使用 Google 登录</span>
+          <span class="ss"><i></i>正在连接…</span>
+        </button>
+        <button type="button" class="social-btn" data-provider="GitHub">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></span>
+          <span class="tx">使用 GitHub 登录</span>
+          <span class="ss"><i></i>正在连接…</span>
+        </button>
+        <button type="button" class="social-btn" data-provider="BlogsClub">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 1024 1024"><path fill="#1E55A5" d="M861.563452 27.939086h96.812183v96.162437l-48.040934 0.365157-15.194965 0.120853-8.952853 0.064325c-2.001218 0.014294-4.002437 0.029888-6.003655 0.046782-2.547655 0.022091-5.095959 0.040284-7.643614 0.056528-0.938234 0.007147-1.875817 0.014294-2.814051 0.02339-1.261157 0.011695-2.522315 0.018843-3.783472 0.02599l-2.147411 0.016244C862.213198 124.751269 862.213198 124.751269 861.563452 124.101523a72.082843 72.082843 0 0 1-0.07797-3.728894 2958.794721 2958.794721 0 0 1-0.002599-2.449543l0.006498-2.722436v-2.888772c0-2.587289 0.003898-5.174579 0.008446-7.762518 0.003249-2.424203 0.003898-4.849056 0.003899-7.273258 0.003898-7.099127 0.012995-14.197604 0.021442-21.296082L861.563452 27.939086zM781.64467 79.918782h57.827411v58.477157h-57.827411a52.04402 52.04402 0 0 1-0.733563-9.001584l-0.003899-1.502863c-0.002599-1.629563-0.00065-3.259127 0.0013-4.88869a4357.026437 4357.026437 0 0 1 0.001949-10.551228c0.003249-3.04731 0.001299-6.094619-0.002599-9.14128-0.002599-2.347533-0.001299-4.694416 0-7.041949 0.00065-1.123411 0-2.246822-0.0013-3.370233-0.001949-1.570437 0.00065-3.140873 0.004549-4.71196l-0.004549-1.400203c0.010396-2.43265 0.254701-4.450112 0.738112-6.867167zM498.837442 124.056041h1.498314c11.838376 0.004548 23.668305 0.256 35.502132 0.573725l1.632163 0.042884c44.638213 1.182538 88.715046 4.880893 132.418274 14.372386 0.444426 0.097462 0.888853 0.193624 1.346924 0.292385 29.100183 6.333076 57.981401 14.530924 85.582619 25.771533 1.926497 0.773198 3.873787 1.48532 5.821726 2.200691 19.032365 7.333685 36.822416 18.259168 52.791878 30.862944l1.15265 0.898599c0.940832 0.752406 1.847228 1.547695 2.745827 2.350132v1.299492l1.137056 0.447026c1.845279 1.07598 2.730234 2.428751 4.060914 4.101198l1.989523 1.584081c9.460954 7.924305 16.35801 20.473503 21.40134 31.552974l1.07338 2.342985C861.08134 270.957157 857.75269 303.892792 847.269036 332.020305l-0.544488 1.465177c-9.710457 25.596751-28.36467 50.085685-49.973279 66.917361-1.344325 1.04869-2.598985 2.145462-3.858193 3.292913-7.622822 6.698883-16.133198 12.221726-24.674761 17.659452a237.100832 237.100832 0 0 0-4.586559 3.056406c-2.161706 1.446335-4.329259 2.644467-6.677441 3.771127a375.974335 375.974335 0 0 0-3.142173 1.713381c-14.026071 7.725482-28.33998 14.560812-42.989807 21.027736l-1.645157 0.726416c-10.902741 4.804223-21.845766 9.476548-33.098071 13.408163a312.709848 312.709848 0 0 0-6.060183 2.223431c-27.456325 10.282883-55.561746 19.136975-84.153178 25.668223-14.868142 3.461848-14.868142 3.461848-19.216243 9.382335-2.265665 3.838051-2.802355 7.565645-3.044061 11.98132-0.02599 0.480812-0.053929 0.963574-0.081868 1.45998-0.298234 5.923736-0.237807 11.842274-0.17933 17.770558l0.028588 3.820508c0.02599 3.425462 0.057178 6.849624 0.089016 10.274436l0.058477 6.436386c0.064975 7.50067 0.135147 15.00199 0.208568 22.50266 0.068223 6.967878 0.126701 13.935756 0.18063 20.903635 0.046782 6.007553 0.100711 12.013807 0.160487 18.02201 0.035086 3.576853 0.067574 7.153706 0.092914 10.731208 0.023391 3.363086 0.056528 6.724873 0.095513 10.087959 0.012995 1.227371 0.022741 2.454741 0.029238 3.682112 0.097462 18.028508 0.097462 18.028508 5.405888 24.898274C570.477157 665.989848 570.477157 665.989848 570.477157 667.28934l1.063635 0.528244c1.115614 0.560731 2.22668 1.130558 3.334497 1.705584 8.154964 4.186964 15.161827 5.012142 24.200447 5.045279l2.496975 0.014294c2.684102 0.012345 5.367553 0.015594 8.051654 0.016244 0.457421 0 0.916142 0 1.387209 0.001299 16.441827 0.009746 32.755655-0.541888 49.130558-2.112974l1.477523-0.138396c28.086579-2.63797 55.945096-8.116629 82.989482-16.105259l1.711432-0.495757c2.889421-0.847269 5.722964-1.760812 8.531817-2.845888 1.783553-0.684183 3.578802-1.335878 5.373401-1.990822 29.417259-10.850761 62.266477-24.794315 84.287025-47.842762C845.319797 602.314721 845.319797 602.314721 846.619289 602.314721v-1.299493c1.091574-1.053239 1.091574-1.053239 2.517767-2.233177 1.680893-1.395005 2.752975-2.423553 3.979695-4.264285h1.299493l0.461969-1.059086c1.072081-1.97133 2.446294-3.651574 3.842599-5.397441 12.05669-15.490599 18.270863-32.956426 16.48731-52.670376-2.161056-15.631594-9.739046-30.019574-19.492386-42.233503l-1.317685-1.695837c-2.647066-3.374782-5.435777-6.589726-8.329746-9.755939-1.25401-1.384609-2.465787-2.796508-3.672366-4.22335-2.080487-2.394964-4.380589-4.458558-6.774254-6.535148-1.606822-1.40735-3.107736-2.897868-4.596304-4.42932l-1.502863-1.420994C828.426396 463.918782 828.426396 463.918782 828.426396 462.619289c19.626234 4.219452 38.110863 13.347736 54.57868 24.690356l1.880366 1.226071c2.285807 1.555492 4.444264 3.227289 6.606619 4.946518l1.179289 0.931736c0.758254 0.599716 1.515208 1.201381 2.270213 1.804345a167.585787 167.585787 0 0 0 2.964143 2.279309c0.443127 0.382051 0.886254 0.764102 1.343025 1.156549v1.299492l1.153949 0.516548c1.525604 0.827777 2.540508 1.711431 3.767229 2.933604l1.305989 1.296894 1.366417 1.385908 1.413198 1.426193c5.849015 5.962721 10.77734 12.447188 15.557523 19.280569a200.401868 200.401868 0 0 0 1.626314 2.272812c2.433949 3.355289 4.383838 6.845076 6.296691 10.522639l0.617258 1.181889c16.668589 32.040934 20.777584 69.778843 9.898234 104.466193-5.511797 16.626355-14.725848 30.681015-26.109401 43.792893a2591.215756 2591.215756 0 0 0-2.111675 2.55935c-1.565888 1.827086-3.292264 3.364386-5.160284 4.878295-1.174741 1.009706-1.174741 1.009706-2.684752 2.524913-13.356183 13.317198-30.070254 23.127716-46.618639 31.907087a433.418396 433.418396 0 0 0-4.117442 2.22733c-6.077726 3.315005-12.281503 6.234315-18.617178 9.020426l-1.531451 0.677036c-9.577259 4.229848-19.237685 8.208893-29.002721 11.991066a2225.952487 2225.952487 0 0 0-3.926416 1.526903c-30.379533 11.821482-61.289259 22.563086-92.848731 30.799919l-1.633462 0.428183c-40.595492 10.610355-81.544447 18.63667-123.117807 24.261523l-1.548346 0.210517c-25.534376 3.437157-51.334497 5.262294-77.070944 6.287594l-1.439188 0.057828c-34.996629 1.373563-70.037442 0.677036-104.956751-2.007716-0.712772-0.053279-1.425543-0.107858-2.160406-0.163736-18.825746-1.456081-18.825746-1.456081-22.73332-3.450152-3.696406-4.650234-3.48264-10.351756-3.442355-16.02729l-0.005198-2.588589c-0.003898-2.357279 0.003898-4.714558 0.013645-7.071837 0.008447-2.547005 0.005198-5.09401 0.003898-7.641015-0.001299-4.409178 0.005198-8.817706 0.016244-13.226234 0.015594-6.37401 0.020792-12.74802 0.023391-19.12203 0.003898-10.34266 0.016893-20.68532 0.035086-31.02733 0.018193-10.045076 0.032487-20.090152 0.040284-30.133929l0.0013-1.877767 0.007797-9.323858c0.020142-25.770234 0.054579-51.539817 0.098111-77.31005-3.192853 0.750457-5.792487 2.275411-8.650071 3.858193l-1.754314 0.968121c-4.791878 2.680853-9.355046 5.609259-13.864934 8.733889-1.623716 1.113665-3.278619 2.177949-4.928975 3.251979-4.929624 3.289015-9.632487 6.874315-14.334701 10.477158l-1.235817 0.943431c-4.655431 3.563208-9.115289 7.239472-13.416609 11.226965a175.756995 175.756995 0 0 1-4.231147 3.789319c-0.852467 0.744609-1.705584 1.487919-2.558051 2.233178l-1.604223 1.396305c-3.040812 2.683452-5.843817 5.409787-8.464244 8.505177-1.326782 1.552893-2.76467 2.966091-4.225949 4.392285-3.626883 3.55866-7.136162 7.148508-10.395939 11.045685-0.291086 0.348264-0.582822 0.695228-0.883005 1.052589-5.667086 6.785299-10.926132 13.810355-16.009747 21.038781l-0.97072 1.372264c-4.01803 5.691777-7.770315 11.486863-11.281544 17.504163-0.779695 1.328081-1.572386 2.648365-2.367675 3.96735-3.664569 6.103716-7.032203 12.301645-10.071066 18.74063l-0.777096 1.630863c-2.007716 4.299371-3.666518 8.646173-5.151838 13.150862l-0.681583 2.059696c-1.675046 5.17198-2.997279 10.258193-3.785422 15.645888l-0.253401 1.667899c-2.140264 17.091574 1.760812 33.665299 12.192488 47.469157 6.781401 8.392772 6.781401 8.392772 10.152284 10.639594v1.299492l1.083776 0.484711c1.821888 0.979817 3.339695 2.177949 4.96666 3.454701 4.477401 3.417015 9.188061 6.294741 14.091696 9.055512l1.472974 0.837523c47.694619 26.850112 107.969624 36.50534 206.445808 43.344569l2.529461 0.033786c5.439025 0.058477 10.874152 0.032487 16.313178-0.033137l2.702944-0.02469c30.203452-0.305381 60.296447-3.041462 90.210762-7.122518l1.832284-0.248853c49.864122-6.815838 99.493036-18.333888 147.561259-33.182538 3.183756-0.979168 6.383107-1.89401 9.590903-2.791959 17.108467-4.851655 34.008365-10.254944 50.795209-16.117604a2718.399025 2718.399025 0 0 1 10.308223-3.572305c1.494416-0.515249 2.987533-1.031797 4.48065-1.549644 3.832203-1.326132 7.672203-2.624975 11.522599-3.899127a915.595046 915.595046 0 0 0 20.909482-7.21998c1.725726-0.617909 3.453401-1.232569 5.180426-1.846579 5.975716-2.131817 11.913096-4.337706 17.81799-6.657949a220.844832 220.844832 0 0 1 10.519391-3.807513c15.873949-5.42603 31.51464-11.567431 47.189766-17.541847 1.358619-0.517198 2.717239-1.031797 4.077808-1.544447a373.675533 373.675533 0 0 0 3.958253-1.523655l1.938193-0.74201 1.71663-0.669239C942.781726 773.19797 942.781726 773.19797 944.730964 773.847716c-1.744569 1.653604-3.491736 3.303959-5.238903 4.954314l-1.480772 1.403452C929.601624 788.142132 929.601624 788.142132 927.837563 788.142132l-0.649746 1.949239c-1.33003 1.218274-1.33003 1.218274-3.086294 2.598984l-1.964833 1.565889-1.042193 0.830375c-1.762761 1.426193-3.475492 2.909563-5.19602 4.385787-3.094741 2.63797-6.258355 5.160284-9.49669 7.619574-2.706193 2.057746-5.360406 4.17397-8.006173 6.309035-7.52666 6.046538-15.238497 11.764954-23.246619 17.159797a243.901726 243.901726 0 0 0-7.91066 5.561178c-3.971898 2.903716-8.036711 5.659289-12.132061 8.385624l-1.153949 0.769949a396.744122 396.744122 0 0 1-19.429361 12.125564c-2.136365 1.257909-4.255838 2.543107-6.377908 3.827005-12.683046 7.663756-25.622741 14.814213-38.703432 21.774944l-1.784203 0.950579c-9.723452 5.17198-19.524223 10.136041-29.527066 14.746639-1.123411 0.521746-2.240975 1.055838-3.359187 1.589929-7.381117 3.515127-14.919472 6.653401-22.459127 9.811168-1.710782 0.720569-3.417665 1.447635-5.12195 2.181198-52.533279 22.556589-108.363371 39.469482-208.566578 59.499208a1195.792893 1195.792893 0 0 0-4.526782 0.762802c-39.406457 6.688487-79.122193 10.75135-119.01401 13.003371-1.512609 0.087716-3.023919 0.181929-4.534579 0.27939-7.613726 0.478863-15.20536 0.602315-22.832081 0.617259l-1.928447 0.005848c-3.380629 0.009746-6.761259 0.015594-10.141888 0.018843-2.727635 0.002599-5.455269 0.011695-8.182254 0.025989-51.141523 0.274193-102.379208-5.333117-151.240122-20.974456l-2.315045-0.740711c-10.054822-3.261726-19.804264-7.124467-29.477686-11.379005a645.585218 645.585218 0 0 0-5.684629-2.453442c-14.352893-6.227168-27.973523-14.38668-40.492183-23.761868l-1.474924-1.088325c-5.526091-4.17267-10.535635-8.956751-15.418477-13.855837l-1.299492-1.208528c-4.975756-4.702863-8.961949-10.178924-12.994924-15.684873l-1.223472-1.669848c-17.237117-24.772223-20.903635-56.98469-15.998051-86.173888C72.697503 791.669604 77.59269 776.407716 85.116751 762.152284l0.860264-1.659452c4.964061-9.358294 10.636345-18.147411 17.142254-26.498598a240.925888 240.925888 0 0 0 2.137665-2.798457c2.469036-3.256528 5.143391-6.281746 7.915858-9.284873C114.35533 720.568528 114.35533 720.568528 115.005076 719.269036h1.299493l0.421035-1.061036c1.198132-2.096731 2.835492-3.667168 4.541726-5.35001l1.096772-1.096772a765.862335 765.862335 0 0 1 2.306599-2.290355c1.164995-1.153949 2.326091-2.313096 3.485238-3.472893l2.248122-2.236427 1.035695-1.033746C138.375147 695.878173 138.375147 695.878173 140.345178 695.878173v-1.299493c1.020102-0.934335 2.085685-1.819289 3.167512-2.680203l1.989523-1.591878L147.492386 688.730964l1.624365-1.312487c4.002437-3.231188 8.066599-6.379208 12.157401-9.49669a1252.853604 1252.853604 0 0 0 2.35533-1.799797c7.012711-5.366904 14.221645-10.401137 21.548183-15.330112l2.126619-1.436589c5.524792-3.708102 11.117157-7.314193 16.716021-10.909238l1.664-1.069482c4.340954-2.779614 8.733239-5.464365 13.15801-8.107533l2.134416-1.276102c1.446335-0.864162 2.89332-1.728325 4.340954-2.591188 1.942741-1.159797 3.883533-2.322193 5.824325-3.485238 7.634518-4.559919 15.372995-8.88333 23.197239-13.105381a505.024325 505.024325 0 0 0 6.058883-3.359838c6.150497-3.452751 12.387411-6.724873 18.649665-9.969055a552.170558 552.170558 0 0 0 7.8067-4.129787c6.458477-3.469645 13.064447-6.60467 19.689259-9.739696 2.22733-1.061036 4.447513-2.134416 6.667046-3.211695l2.339086-1.133807c1.486619-0.721218 2.973239-1.444386 4.458559-2.168853a215.766416 215.766416 0 0 1 12.256162-5.468914c2.02136-0.836223 3.995939-1.750416 5.968569-2.695147 10.081462-4.766538 20.30132-9.265381 30.594599-13.553706a1025.97133 1025.97133 0 0 0 11.453076-4.873096c7.030254-3.029117 14.076102-5.992609 21.19602-8.804061 3.047959-1.205279 6.079025-2.448244 9.110091-3.693807 12.206132-5.012792 24.506477-9.77998 36.808122-14.554315 1.957685-0.760203 3.914721-1.521056 5.871757-2.282558 9.013279-3.50603 18.040853-6.967878 27.100913-10.350457a4357.240853 4357.240853 0 0 0 15.419127-5.798985l3.239635-1.222172c1.523655-0.573726 3.04731-1.150051 4.569665-1.725076l1.372264-0.515899A182.752162 182.752162 0 0 0 513.299492 506.152284c-12.558294 1.403452-25.092548 2.973239-37.624852 4.590457-2.680203 0.345665-5.360406 0.688731-8.041259 1.033097-10.954721 1.408-21.908142 2.822497-32.860914 4.242842a57426.199391 57426.199391 0 0 1-18.09803 2.344284c-4.437117 0.574376-8.874234 1.150051-13.310701 1.728325-2.779614 0.361909-5.559228 0.721218-8.338843 1.080528-1.300792 0.168284-2.600934 0.337218-3.901076 0.506802-1.786152 0.233909-3.572954 0.465218-5.359756 0.695229-0.519797 0.068873-1.039594 0.136447-1.576284 0.207918-2.682802 0.341766-5.27334 0.535391-7.984731 0.463919l0.403492-2.07334 0.530193-2.84004 0.266396-1.348874c1.662051-9.045117 1.531452-18.320244 1.520406-27.484263 0-0.627005 0-1.25466-0.001299-1.901158-0.063675-38.741117-2.506721-77.550457-4.551473-116.230497l-0.123451-2.345584-0.122153-2.300102c-0.888853-16.842721-1.600325-33.687391-2.22668-50.541807l-0.062375-1.667248c-0.233909-6.296041-0.46132-12.592081-0.678985-18.888122-0.079919-2.313096-0.161787-4.624893-0.251452-6.93734-0.583472-15.067614-0.672487-30.120934-0.670538-45.197645 0-2.732183-0.004548-5.464365-0.012995-8.196548-0.238457-74.748751-0.238457-74.748751 11.384203-87.273909C394.506396 135.783959 411.905299 131.651574 428.832487 128.649746l1.651005-0.293685c22.509157-3.867289 45.571249-4.30002 68.35395-4.30002zM575.675127 198.822335l-2.046051 1.431391c-4.73535 4.353299-8.726091 9.048365-9.132183 15.675127a395.360812 395.360812 0 0 0-0.070822 2.628223l-0.040284 1.464528a1213.186599 1213.186599 0 0 0-0.118254 4.860102l-0.040934 1.723776c-0.343066 14.532873-0.331371 29.065746-0.313178 43.601219 0.004548 3.791269 0.004548 7.582538 0.005198 11.373157 0.002599 7.132914 0.007797 14.265827 0.014295 21.398091 0.007147 8.14002 0.010396 16.280041 0.013644 24.420061 0.007147 16.701726 0.018193 33.403452 0.033137 50.104528l2.48333 0.012995 1.396955 0.007797c1.66335-0.02599 3.239635-0.244954 4.876345-0.534741l1.980426-0.344366c0.695228-0.124751 1.390457-0.250802 2.105178-0.380101l2.235127-0.394396c2.392365-0.424284 4.784731-0.857665 7.176447-1.291046l2.472934-0.445076C623.221604 367.905787 657.695188 359.838538 689.380711 344.365482l1.215025-0.58737c12.983228-6.290193 25.614294-12.944244 36.533279-22.463026a134.716426 134.716426 0 0 1 4.322762-3.589198c9.837157-8.52467 16.524995-21.277239 17.705583-34.233177 0.465868-17.51066-7.222579-30.740142-18.929055-43.147046C718.482843 228.227898 702.551066 219.618112 687.431472 212.467005l-1.196832-0.576975c-26.412183-12.657056-57.183513-17.163695-86.245361-17.27805-1.958335-0.012995-3.915371-0.053279-5.873705-0.094214-7.077685-0.07797-12.497868 0.073421-18.439797 4.304569zM857.015228 148.142132h82.517767l0.040284 40.893726 0.018193 12.933848c0.003249 5.193421 0.003249 5.193421 0.003249 7.621522 0.001299 1.702985 0.003249 3.406619 0.007147 5.110254 0.005198 2.572995 0.005198 5.14664 0.005198 7.719635l0.006497 2.316995-0.002599 2.085685 0.00195 1.827736C939.532995 230.010152 939.532995 230.010152 938.883249 230.659898a52.739898 52.739898 0 0 1-3.157117 0.082518l-2.070741 0.005848-2.291005-0.004548-2.397564 0.003898c-2.176 0.001949-4.35265 0.001299-6.528649-0.00065-2.272162-0.001299-4.544975 0-6.817137 0.0013-3.817259 0.001299-7.634518-0.00065-11.451127-0.003899-4.418924-0.003249-8.837848-0.001949-13.257422 0.0013-3.787371 0.003249-7.574741 0.003249-11.362111 0.001949-2.265015-0.001299-4.53003-0.001299-6.795046 0.00065-2.523614 0.002599-5.047878-0.00065-7.571492-0.004548l-2.291006 0.004548-2.070741-0.005848-1.810842-0.00065C857.664975 230.659898 857.664975 230.659898 857.015228 230.010152a53.168731 53.168731 0 0 1-0.077969-3.186355 2143.415228 2143.415228 0 0 1-0.002599-2.085685l0.006497-2.316995v-2.45929c0.00065-2.20199 0.003898-4.404629 0.008447-6.607269 0.003249-2.063594 0.003898-4.127188 0.003899-6.191431 0.003898-6.04264 0.012995-12.085279 0.021441-18.127269L857.015228 148.142132z"/></svg></span>
+          <span class="tx">使用 BlogsClub 登录</span>
+          <span class="ss"><i></i>正在连接…</span>
+        </button>
+      </div>
+
+      <div class="card-foot">
+        <a href="/privacy.html">隐私政策</a>
+        <a href="/terms.html">服务条款</a>
+        <a href="/">首页</a>
+      </div>
+      <p class="demo-hint" id="demoHint">演示密码：seezn2026</p>
+    </section>
+      </div>
+    </div>
+  </main>
+
+  <p class="credit">
+    预览基于 <a href="https://lucianlabs.dev/uxui-prompt/" target="_blank" rel="noopener">Lucian UX/UI Prompt</a> 的
+    #001 液态玻璃按钮 · #062 登录表单 · #267 语言切换 · #402 社交登录 · #407 Passkey（MIT）。
+    配色沿用 SeeZn ID 现有设计令牌。
+  </p>
+
+  <div class="toast" id="toast" role="status"></div>
 
 <script>
-  const schemes = [
-    { key: "a", name: "A · Aurora Ice 极光冰", accent: "#5B8CFF", social: ["Google", "GitHub", "BlogsClub"] },
-    { key: "b", name: "B · Deep Cobalt 深钴蓝", accent: "#4F6DFF", social: ["Google", "GitHub", "BlogsClub"] },
-    { key: "c", name: "C · Frosted Mint 冰薄荷", accent: "#2FC1B4", social: ["Google", "GitHub", "BlogsClub"] }
-  ];
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var html = document.documentElement;
 
-  function card(s) {
-    const social = s.social.map(x => `<button>${x}</button>`).join("");
-    return `
-      <section class="scheme scheme-${s.key}">
-        <div class="scheme-head">
-          <span class="name">${s.name}</span>
-          <span class="chip"><i></i>${s.accent}</span>
-        </div>
-        <div class="stage">
-          <div class="card">
-            <div class="wordmark">SeeZn <b>ID</b></div>
-            <div class="sub">统一认证登录 · 玻璃主题预览</div>
-            <div class="field"><label>邮箱 / 用户名</label><input placeholder="you@example.com" /></div>
-            <div class="field"><label>密码</label><input type="password" placeholder="••••••••" /></div>
-            <button class="btn">登 录</button>
-            <button class="btn-ghost">🔑 使用通行密钥</button>
-            <div class="divider">或使用以下方式继续</div>
-            <div class="social">${social}</div>
-            <div class="foot"><a>隐私政策</a><a>服务条款</a><a>首页</a></div>
-          </div>
-        </div>
-        <div class="controls">
-          <span class="pill">Glass 按钮</span>
-          <span class="pill">通知</span>
-          <span class="switch on"></span>
-          <span class="check"></span>
-          <span class="pill" style="color:${s.accent}">● 强调色</span>
-        </div>
-      </section>`;
-  }
-
-  document.getElementById("grid").innerHTML = schemes.map(card).join("");
-
-  const toggle = document.getElementById("themeToggle");
-  let dark = false;
-  toggle.addEventListener("click", () => {
-    dark = !dark;
-    document.body.classList.toggle("dark", dark);
-    toggle.textContent = dark ? "切换 亮色 / 暗色" : "切换 暗色 / 亮色";
+  /* ---------- 主题 ---------- */
+  var themeBtn = $('#themeToggle'), themeIcon = $('#themeIcon');
+  var moon = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  var sun = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/>';
+  themeBtn.addEventListener('click', function () {
+    var dark = html.getAttribute('data-theme') !== 'dark';
+    html.setAttribute('data-theme', dark ? 'dark' : 'light');
+    themeIcon.innerHTML = dark ? sun : moon;
   });
+  themeIcon.innerHTML = moon;
+
+  /* ---------- 卡片光斑跟随 ---------- */
+  var card = $('#glassCard');
+  card.addEventListener('pointermove', function (e) {
+    var r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+  });
+
+  /* ---------- 密码显示 ---------- */
+  var eye = $('#eye'), pw = $('#password');
+  eye.addEventListener('click', function () {
+    var on = eye.getAttribute('aria-pressed') !== 'true';
+    eye.setAttribute('aria-pressed', String(on));
+    eye.setAttribute('aria-label', on ? '隐藏密码' : '显示密码');
+    pw.type = on ? 'text' : 'password';
+  });
+
+  /* ---------- 登录（#001 按钮状态 + #062 反馈） ---------- */
+  var form = $('#loginForm'), btn = $('#submitBtn'), glassBtn = $('#glassBtn');
+  var err = $('#error'), errText = err.querySelector('span'), pwField = $('#pwField');
+  var toast = $('#toast'), toastTimer;
+  var busy = false;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+  }
+  function setState(s) { glassBtn.dataset.state = s; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    busy = true;
+    err.classList.remove('on');
+    pwField.classList.remove('bad');
+    setState('load');
+
+    setTimeout(function () {
+      if (pw.value === 'seezn2026') {
+        setState('ok');
+        showToast('登录成功，正在进入 SeeZn ID…');
+        setTimeout(function () {
+          setState('idle');
+          busy = false;
+        }, 1600);
+        return;
+      }
+      setState('idle');
+      busy = false;
+      errText.textContent = '密码不正确，请重试。';
+      err.classList.add('on');
+      pwField.classList.add('bad');
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      pw.select();
+    }, 1000);
+  });
+  card.addEventListener('animationend', function (e) {
+    if (e.target === card) card.classList.remove('shake');
+  });
+
+  /* ---------- Lucian #407 Passkey ---------- */
+  (function () {
+    var root = $('#passkey');
+    var b = root.querySelector('.u407-b'), t = root.querySelector('.u407-t');
+    var fp = root.querySelector('.u407-fp'), live = document.createElement('p');
+    live.setAttribute('role', 'status');
+    live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
+    root.appendChild(live);
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var uid = 'u407' + Math.random().toString(36).slice(2, 7), gen = 0;
+    var cp = fp.querySelector('.cp'), lg = fp.querySelector('.lg'), ac = fp.querySelector('.ac');
+    cp.id = uid + 'c'; lg.id = uid + 'g';
+    ac.innerHTML = fp.querySelector('.bs').innerHTML;
+    ac.setAttribute('clip-path', 'url(#' + cp.id + ')');
+    fp.querySelector('.sl rect').setAttribute('fill', 'url(#' + lg.id + ')');
+    function place() { b.style.setProperty('--fx', (10 - t.offsetWidth / 2) + 'px'); }
+    place();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    function later(fn, ms) {
+      var g = gen;
+      setTimeout(function () { if (g === gen) fn(); }, ms);
+    }
+    b.addEventListener('click', function () {
+      if (root.classList.contains('is-scan')) return;
+      gen += 1;
+      root.classList.add('is-scan'); b.setAttribute('aria-busy', 'true'); live.textContent = '正在验证通行密钥';
+      later(function () {
+        root.classList.add('is-ok'); b.removeAttribute('aria-busy'); live.textContent = '已通过通行密钥登录';
+        showToast('通行密钥验证成功（演示）');
+        later(function () { root.classList.remove('is-scan', 'is-ok'); }, rm ? 1000 : 1800);
+      }, rm ? 700 : 2000);
+    });
+  })();
+
+  /* ---------- Lucian #402 社交登录（选中折叠 + 连接态） ---------- */
+  (function () {
+    var social = $('#social');
+    var btns = [].slice.call(social.querySelectorAll('.social-btn'));
+    var locked = false;
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (locked) return;
+        locked = true;
+        var name = b.getAttribute('data-provider');
+        btns.forEach(function (o) { if (o !== b) o.classList.add('dim'); });
+        b.classList.add('busy');
+        b.querySelector('.ss').innerHTML = '<i></i>正在连接 ' + name + '…';
+        setTimeout(function () {
+          b.classList.remove('busy');
+          b.classList.add('ok');
+          b.querySelector('.ss').innerHTML = '✓ 已连接 ' + name;
+          showToast('已连接 ' + name + '（演示）');
+          setTimeout(function () {
+            b.classList.remove('ok');
+            btns.forEach(function (o) { o.classList.remove('dim'); });
+            locked = false;
+          }, 1400);
+        }, 1300);
+      });
+    });
+  })();
+
+  /* ---------- Lucian #267 语言切换 ---------- */
+  (function () {
+    var root = $('#locale'), gb = root.querySelector('.u267-gb'), dd = root.querySelector('.u267-dd');
+    var code = $('#localeCode');
+    var ops = [].slice.call(root.querySelectorAll('.u267-op'));
+    var dict = {
+      zh: {
+        title: '欢迎回来', sub: '登录 SeeZn ID，继续访问你的应用。',
+        email: '邮箱或用户名', pw: '密码', forgot: '忘记密码？', login: '登 录',
+        passkey: '使用通行密钥', divider: '或使用以下方式继续',
+        so: ['使用 Google 登录', '使用 GitHub 登录', '使用 BlogsClub 登录'],
+        hint: '演示密码：seezn2026'
+      },
+      en: {
+        title: 'Welcome back', sub: 'Sign in to SeeZn ID to continue to your apps.',
+        email: 'Email or username', pw: 'Password', forgot: 'Forgot password?', login: 'Sign in',
+        passkey: 'Sign in with passkey', divider: 'or continue with',
+        so: ['Continue with Google', 'Continue with GitHub', 'Continue with BlogsClub'],
+        hint: 'Demo password: seezn2026'
+      }
+    };
+    function apply(lang) {
+      var d = dict[lang];
+      $('#title').textContent = d.title;
+      $('#subtitle').textContent = d.sub;
+      $('#emailLabel').textContent = d.email;
+      $('#pwLabel').textContent = d.pw;
+      $('#forgot').textContent = d.forgot;
+      $('#submitText').textContent = d.login;
+      $('#passkeyText').textContent = d.passkey;
+      $('#divider').textContent = d.divider;
+      $('#demoHint').textContent = d.hint;
+      var so = socialButtons();
+      d.so.forEach(function (txt, i) { if (so[i]) so[i].querySelector('.tx').textContent = txt; });
+      code.textContent = lang === 'en' ? 'EN' : '中文';
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      ops.forEach(function (o) { o.classList.toggle('is-on', o.dataset.lang === lang); });
+    }
+    function socialButtons() { return [].slice.call(document.querySelectorAll('.social-btn')); }
+    gb.addEventListener('click', function () {
+      var open = !root.classList.contains('is-open');
+      root.classList.toggle('is-open', open);
+      gb.setAttribute('aria-expanded', String(open));
+    });
+    ops.forEach(function (o) {
+      o.addEventListener('click', function () {
+        root.classList.remove('is-open');
+        gb.setAttribute('aria-expanded', 'false');
+        apply(o.dataset.lang);
+      });
+    });
+    root.addEventListener('keydown', function (e) { if (e.key === 'Escape') { root.classList.remove('is-open'); gb.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('pointerdown', function (e) { if (!root.contains(e.target)) { root.classList.remove('is-open'); gb.setAttribute('aria-expanded', 'false'); } });
+
+    $('#forgot').addEventListener('click', function (e) { e.preventDefault(); showToast('已发送重置链接（演示）'); });
+  })();
+})();
 </script>
 </body>
 </html>
