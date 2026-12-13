@@ -106,6 +106,18 @@
 - 卡片内部低频色斑，让折射有内容可“折”
 - 背景加细网格与噪点，避免塑料感
 
+### 4.4 可运行 HTML Demo（确认用）
+
+- 文件：[`docs/spec/preview/brand-glass-preview.html`](preview/brand-glass-preview.html)
+- 本地预览：`python3 -m http.server 8123 --directory docs/spec/preview` → `http://127.0.0.1:8123/brand-glass-preview.html`
+- 已验证：
+  - WebGL2 动态玻璃光斑背景（不支持时自动回退到 CSS 渐变）
+  - 玻璃卡 `backdrop-filter` 正确采样 WebGL 背景
+  - 亮/暗主题、中文/English 切换
+  - 登录成功/失败、Passkey 扫描、Google/GitHub/BlogsClub 连接态
+  - 1440px 桌面与 390px 移动端无横向溢出
+- Demo 用 CSS `backdrop-filter` 近似液态玻璃；**真正的 liquid-glass WebGL 镜头**在 Phase 1 通过 React 19 island 接入。
+
 ---
 
 ## 5. 组件映射（1.2.0 目标）

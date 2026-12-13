@@ -38,7 +38,9 @@
     --drop:rgba(0,0,0,.7);
   }
   *{box-sizing:border-box}
-  html,body{min-height:100%}
+  html,body{min-height:100%; max-width:100%; overflow-x:hidden}
+  #bg{position:fixed; inset:0; width:100%; height:100%; z-index:-1; display:block}
+  #bg.hidden{display:none}
   body{
     margin:0;
     font-family:var(--font);
@@ -58,6 +60,7 @@
       radial-gradient(420px 320px at 46% 46%, color-mix(in srgb,#9fd0ff 26%,transparent), transparent 66%);
     filter:blur(52px);
     pointer-events:none;
+    opacity:.55;
   }
   body::after{
     content:"";
@@ -112,8 +115,8 @@
   .u267-op.is-on svg{opacity:1}
 
   /* ---------- 玻璃登录卡（#001 的玻璃配方） ---------- */
-  .stage{max-width:1160px; margin:0 auto; min-height:calc(100vh - 150px); padding:18px 24px 46px}
-  .layout{display:grid; grid-template-columns:1.02fr .98fr; gap:54px; align-items:center; min-height:calc(100vh - 210px)}
+  .stage{max-width:1160px; margin:0 auto; min-height:calc(100vh - 150px); padding:18px 24px 46px; overflow-x:clip}
+  .layout{display:grid; grid-template-columns:1.02fr .98fr; gap:54px; align-items:center; min-height:calc(100vh - 210px); min-width:0}
   .hero{max-width:540px}
   .hero-badge{display:inline-flex; align-items:center; gap:7px; padding:6px 11px; border-radius:999px;
     font-size:11px; font-weight:750; letter-spacing:.02em; color:var(--ink-2);
@@ -131,12 +134,12 @@
   .feature small{display:block; font-size:12px; line-height:1.5; color:var(--ink-3)}
   .hero-note{margin-top:28px; font-size:11px; color:var(--ink-3); display:flex; align-items:center; gap:8px}
   .hero-note span{display:inline-flex; align-items:center; gap:5px}
-  .login-col{display:flex; justify-content:flex-end}
+  .login-col{display:flex; justify-content:flex-end; min-width:0}
   .grain{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.04;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   .glass-card{
     position:relative; isolation:isolate; overflow:hidden;
-    width:100%; max-width:420px; padding:28px 28px 20px;
+    width:100%; max-width:420px; min-width:0; padding:28px 28px 20px;
     border-radius:var(--radius);
     --g1:rgba(255,255,255,.56); --g2:rgba(255,255,255,.16); --g3:rgba(255,255,255,.42);
     --hi:rgba(255,255,255,.98); --rim:rgba(255,255,255,.9);
@@ -276,7 +279,7 @@
   .u407-b{
     --ux-ink:var(--ink); --ux-surface:var(--surface); --ux-line-2:var(--line);
     --ux-ink-3:var(--ink-3); --ux-accent:var(--accent); --ux-mint:var(--mint);
-    position:relative; display:grid; grid-template:minmax(0,1fr)/minmax(0,1fr); place-items:center;
+    position:relative; display:flex; align-items:center; justify-content:center;
     overflow:clip; width:100%; height:48px; padding:0; border:0; border-radius:14px;
     background:var(--glass-2); color:var(--ink); font:inherit; font-size:13.5px; font-weight:650;
     box-shadow:inset 0 0 0 1px var(--line);
@@ -284,9 +287,8 @@
   }
   .u407-b:hover{background:var(--glass)}
   .u407-b:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
-  .u407-b>*{grid-area:1/1}
-  .u407-t{padding-left:28px; white-space:nowrap; transition:opacity .2s, transform .4s, filter .2s}
-  .u407-fp{width:56px; height:56px; overflow:visible; transform:translate(var(--fx,-46px),1px) scale(.34); transition:transform .55s cubic-bezier(.34,1.45,.64,1), opacity .25s}
+  .u407-t{white-space:nowrap; transition:opacity .2s, transform .4s, filter .2s}
+  .u407-fp{position:absolute; left:14px; top:50%; width:56px; height:56px; margin-top:-28px; overflow:visible; transform:scale(.34); transform-origin:center; transition:left .55s cubic-bezier(.34,1.45,.64,1), margin-left .55s cubic-bezier(.34,1.45,.64,1), transform .55s cubic-bezier(.34,1.45,.64,1), opacity .25s}
   .u407-fp path{fill:none; stroke:currentColor; stroke-width:3.3; stroke-linecap:round; stroke-dasharray:1; transition:stroke-width .4s}
   .u407-fp .ac path{stroke:var(--accent)}
   .u407-fp .cr{transform:translateY(-58px)}
@@ -295,14 +297,14 @@
   .u407-fp stop{stop-color:var(--accent)}
   .u407.is-scan .u407-b{width:110px; height:110px; border-radius:32px; background:var(--surface); color:var(--ink-3); box-shadow:inset 0 0 0 1px var(--line),0 18px 40px -22px var(--drop); cursor:default}
   .u407.is-scan .u407-t{opacity:0; transform:scale(.9); filter:blur(2px)}
-  .u407.is-scan .u407-fp{transform:none}
+  .u407.is-scan .u407-fp{left:50%; margin-left:-28px; transform:none}
   .u407.is-scan .u407-fp path{stroke-width:2.6; animation:u407-draw .6s ease backwards; animation-delay:calc(.12s + var(--i) * 65ms)}
   .u407.is-scan .u407-fp .cr{animation:u407-sweep 1.15s cubic-bezier(.45,0,.4,1) .7s forwards}
   .u407.is-scan .u407-fp .sl{animation:u407-line 1.15s cubic-bezier(.45,0,.4,1) .7s forwards}
   @keyframes u407-draw{from{stroke-dashoffset:1}}
   @keyframes u407-sweep{to{transform:translateY(0)}}
   @keyframes u407-line{0%{opacity:0;transform:translateY(2px)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateY(50px)}}
-  .u407-ck{width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; opacity:0; transform:scale(.4); transition:opacity .2s, transform .5s}
+  .u407-ck{position:absolute; left:50%; top:50%; width:28px; height:28px; margin:-14px 0 0 -14px; fill:none; stroke:currentColor; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; opacity:0; transform:scale(.4); transition:opacity .2s, transform .5s}
   .u407-ck path{stroke-dasharray:24; stroke-dashoffset:24; transition:stroke-dashoffset .4s .15s}
   .u407.is-scan.is-ok .u407-b{width:68px; height:68px; border-radius:50%; background:var(--mint); color:#fff; box-shadow:0 14px 30px -18px var(--mint)}
   .u407.is-ok .u407-fp{opacity:0; transform:scale(.5)}
@@ -376,6 +378,7 @@
 </style>
 </head>
 <body>
+  <canvas id="bg" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <header class="site-head">
     <a class="brand" href="#">SeeZn <b>ID</b></a>
@@ -401,8 +404,8 @@
     <div class="layout">
       <section class="hero">
         <span class="hero-badge"><i></i>SeeZn ID 1.2.0 · Liquid Glass</span>
-        <h1>一个账号，<br>访问所有 <em>SeeZn 应用</em>。</h1>
-        <p>统一认证、通行密钥、第三方登录，都在同一个入口完成。玻璃质感与交互来自 Lucian UX/UI Prompt 的真实组件。</p>
+        <h1 id="heroTitle">一个账号，<br>访问所有 <em>SeeZn 应用</em>。</h1>
+        <p id="heroSub">统一认证、通行密钥、第三方登录，都在同一个入口完成。玻璃质感与交互来自 Lucian UX/UI Prompt 的真实组件。</p>
         <ul class="features">
           <li class="feature">
             <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
@@ -526,6 +529,7 @@
     var dark = html.getAttribute('data-theme') !== 'dark';
     html.setAttribute('data-theme', dark ? 'dark' : 'light');
     themeIcon.innerHTML = dark ? sun : moon;
+    if (window.__setGlassBgDark) window.__setGlassBgDark(dark);
   });
   themeIcon.innerHTML = moon;
 
@@ -608,9 +612,7 @@
     ac.innerHTML = fp.querySelector('.bs').innerHTML;
     ac.setAttribute('clip-path', 'url(#' + cp.id + ')');
     fp.querySelector('.sl rect').setAttribute('fill', 'url(#' + lg.id + ')');
-    function place() { b.style.setProperty('--fx', (10 - t.offsetWidth / 2) + 'px'); }
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+
     function later(fn, ms) {
       var g = gen;
       setTimeout(function () { if (g === gen) fn(); }, ms);
@@ -662,6 +664,8 @@
     var ops = [].slice.call(root.querySelectorAll('.u267-op'));
     var dict = {
       zh: {
+        heroTitle: '一个账号，<br>访问所有 <em>SeeZn 应用</em>。',
+        heroSub: '统一认证、通行密钥、第三方登录，都在同一个入口完成。玻璃质感与交互来自 Lucian UX/UI Prompt 的真实组件。',
         title: '欢迎回来', sub: '登录 SeeZn ID，继续访问你的应用。',
         email: '邮箱或用户名', pw: '密码', forgot: '忘记密码？', login: '登 录',
         passkey: '使用通行密钥', divider: '或使用以下方式继续',
@@ -669,6 +673,8 @@
         hint: '演示密码：seezn2026'
       },
       en: {
+        heroTitle: 'One account,<br>for every <em>SeeZn app</em>.',
+        heroSub: 'Unified sign-in, passkeys and third-party login in one place. Glass and motion follow Lucian UX/UI Prompt.',
         title: 'Welcome back', sub: 'Sign in to SeeZn ID to continue to your apps.',
         email: 'Email or username', pw: 'Password', forgot: 'Forgot password?', login: 'Sign in',
         passkey: 'Sign in with passkey', divider: 'or continue with',
@@ -678,6 +684,8 @@
     };
     function apply(lang) {
       var d = dict[lang];
+      $('#heroTitle').innerHTML = d.heroTitle;
+      $('#heroSub').textContent = d.heroSub;
       $('#title').textContent = d.title;
       $('#subtitle').textContent = d.sub;
       $('#emailLabel').textContent = d.email;
@@ -711,6 +719,105 @@
 
     $('#forgot').addEventListener('click', function (e) { e.preventDefault(); showToast('已发送重置链接（演示）'); });
   })();
+
+  /* ---------- WebGL liquid-glass background ---------- */
+  (function () {
+    var canvas = document.getElementById('bg');
+    var gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+    if (!gl) { canvas.classList.add('hidden'); return; }
+
+    var vs = `#version 300 es
+      in vec2 aPos;
+      void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }
+    `;
+    var fs = `#version 300 es
+      precision highp float;
+      out vec4 outColor;
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform float uDark;
+
+      float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+      float blob(vec2 p, vec2 c, float r){ float d = length(p-c); return smoothstep(r, r*0.12, d); }
+
+      void main(){
+        vec2 uv = gl_FragCoord.xy / uRes;
+        vec2 p = (gl_FragCoord.xy - 0.5*uRes) / uRes.y;
+        float t = uTime * 0.12;
+
+        vec3 bg = mix(vec3(0.93,0.95,0.98), vec3(0.018,0.024,0.045), uDark);
+        vec3 c1 = mix(vec3(0.00,0.40,0.80), vec3(0.16,0.59,1.00), uDark);
+        vec3 c2 = mix(vec3(0.20,0.68,1.00), vec3(0.38,0.80,1.00), uDark);
+        vec3 c3 = mix(vec3(0.55,0.80,1.00), vec3(0.10,0.45,0.90), uDark);
+
+        vec2 p1 = vec2(-0.55 + sin(t*0.90)*0.18,  0.38 + cos(t*0.70)*0.12);
+        vec2 p2 = vec2( 0.58 + cos(t*0.80)*0.16,  0.08 + sin(t*0.60)*0.15);
+        vec2 p3 = vec2( 0.05 + sin(t*0.50)*0.22, -0.48 + cos(t*0.90)*0.10);
+        vec2 p4 = vec2(-0.15 + cos(t*1.10)*0.14,  0.05 + sin(t*0.85)*0.20);
+
+        float b1 = blob(p,p1,0.72), b2 = blob(p,p2,0.60), b3 = blob(p,p3,0.78), b4 = blob(p,p4,0.42);
+        vec3 col = bg;
+        col = mix(col, c1, b1*0.46);
+        col = mix(col, c2, b2*0.34);
+        col = mix(col, c3, b3*0.30);
+        col = mix(col, c2, b4*0.22);
+
+        col += vec3(0.055) * smoothstep(0.45, 1.0, uv.y) * (1.0 - uDark*0.75);
+
+        float g = hash(gl_FragCoord.xy) - 0.5;
+        col += g * 0.012;
+        outColor = vec4(col, 1.0);
+      }
+    `;
+
+    function sh(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); return null; }
+      return s;
+    }
+    var v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
+    if (!v || !f) { canvas.classList.add('hidden'); return; }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); canvas.classList.add('hidden'); return; }
+    gl.useProgram(prog);
+
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    var uRes = gl.getUniformLocation(prog, 'uRes');
+    var uTime = gl.getUniformLocation(prog, 'uTime');
+    var uDark = gl.getUniformLocation(prog, 'uDark');
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark' ? 1 : 0;
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(innerWidth * dpr);
+      canvas.height = Math.floor(innerHeight * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+    }
+    resize();
+    addEventListener('resize', resize);
+
+    window.__setGlassBgDark = function (isDark) { dark = isDark ? 1 : 0; };
+
+    var start = performance.now();
+    function frame(now) {
+      var t = (now - start) / 1000;
+      gl.uniform1f(uTime, t);
+      gl.uniform1f(uDark, dark);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
 })();
 </script>
 </body>
