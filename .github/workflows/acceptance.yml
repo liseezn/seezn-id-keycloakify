@@ -123,7 +123,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: acceptance-report
-          path: artifacts/e2e-report.json
+          path: |
+            artifacts/e2e-report.json
+            artifacts/screenshots/e2e/*.png
           if-no-files-found: ignore
 
       - name: Cleanup

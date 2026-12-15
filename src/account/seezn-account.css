@@ -740,3 +740,43 @@ option {
         padding: 24px 16px 32px;
     }
 }
+
+/* ==========================================================================
+   SeeZn ID 1.2.0 — glass surfaces
+   Account/admin run on React 18 + PatternFly, so they use the same glass
+   tokens/recipe as the login card without the WebGL backdrop.
+   ========================================================================== */
+
+.sz-account-header {
+    background: color-mix(in srgb, var(--sz-bg) 62%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+}
+
+.sz-account-main .pf-v5-c-card {
+    border-color: var(--sz-glass-border);
+    border-radius: 22px;
+    background: linear-gradient(150deg, var(--sz-glass-g1), var(--sz-glass-g2) 58%, var(--sz-glass-g3));
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    box-shadow:
+        inset 0 1.5px 0 var(--sz-glass-hi),
+        inset 0 0 0 1px var(--sz-glass-border),
+        0 24px 60px -36px var(--sz-glass-shadow);
+}
+
+.sz-account-nav-submenu,
+.sz-account-user-menu {
+    background: var(--sz-glass);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border-color: var(--sz-glass-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sz-account-main .pf-v5-c-card {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--sz-surface);
+    }
+}

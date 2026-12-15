@@ -62,10 +62,35 @@ test.describe("authentication", () => {
         await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
 
         await page.setViewportSize({ width: 390, height: 844 });
+        await expect(page.locator(".sz-login-hero")).toBeHidden();
         const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth - window.innerWidth
         );
         expect(overflow).toBeLessThanOrEqual(0);
+    });
+
+    test("liquid glass login shell renders", async ({ page }) => {
+        await page.setViewportSize({ width: 1440, height: 1000 });
+        await page.goto(authUrl());
+        await expect(page.locator("#kc-header-wrapper")).toContainText("SeeZn ID");
+        await page.waitForTimeout(600);
+        await expect(page.locator(".sz-login-hero")).toBeVisible();
+        await expect(page.locator(".sz-glass-bg")).toBeVisible();
+        await expect(page.locator(".card-pf")).toBeVisible();
+        const backdrop = await page
+            .locator(".card-pf")
+            .evaluate(element => getComputedStyle(element).backdropFilter);
+        expect(backdrop).toContain("blur");
+        const heroBox = await page.locator(".sz-login-hero").boundingBox();
+        const cardBox = await page.locator(".card-pf").boundingBox();
+        expect(heroBox).not.toBeNull();
+        expect(cardBox).not.toBeNull();
+        expect(heroBox!.x + heroBox!.width).toBeLessThanOrEqual(cardBox!.x);
+        const loginButton = await page
+            .locator("#kc-login")
+            .evaluate(element => getComputedStyle(element).borderRadius);
+        expect(loginButton).toContain("999px");
+        await page.screenshot({ path: `${SHOTS}/login-1.2.0.png`, fullPage: true });
     });
 
     test("invalid credentials keep Keycloak error semantics", async ({ page }) => {

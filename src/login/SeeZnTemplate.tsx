@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { FileText, Home, Scale } from "lucide-react";
 import Template from "keycloakify/login/Template";
 import { AuthFooter } from "./components/AuthFooter";
+import { GlassBackdrop } from "./components/GlassBackdrop";
+import { LoginHero } from "./components/LoginHero";
 
 /**
  * Wraps the official Keycloakify Template so every page keeps Keycloak's
@@ -43,8 +45,45 @@ function LoginNav({ locale }: { locale?: string }) {
 export function SeeZnTemplate(props: ComponentProps<typeof Template>) {
     const locale = props.i18n?.currentLanguage?.languageTag;
 
+    useEffect(() => {
+        let card = document.querySelector<HTMLElement>(".card-pf");
+        let observer: MutationObserver | undefined;
+        let onPointerMove: ((event: PointerEvent) => void) | undefined;
+
+        const attach = (element: HTMLElement) => {
+            onPointerMove = (event: PointerEvent) => {
+                const rect = element.getBoundingClientRect();
+                element.style.setProperty("--mx", `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+                element.style.setProperty("--my", `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+            };
+            element.addEventListener("pointermove", onPointerMove);
+        };
+
+        if (card) {
+            attach(card);
+        } else {
+            observer = new MutationObserver(() => {
+                card = document.querySelector<HTMLElement>(".card-pf");
+                if (card) {
+                    observer?.disconnect();
+                    attach(card);
+                }
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
+        }
+
+        return () => {
+            observer?.disconnect();
+            if (card && onPointerMove) {
+                card.removeEventListener("pointermove", onPointerMove);
+            }
+        };
+    }, []);
+
     return (
         <>
+            <GlassBackdrop />
+            <LoginHero locale={locale} pageId={props.kcContext?.pageId} />
             <LoginNav locale={locale} />
             <Template
             {...props}
