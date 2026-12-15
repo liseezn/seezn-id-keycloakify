@@ -59,11 +59,21 @@
 
 > 这样既尊重「直接引入 liquid-glass」的决定，又不破坏 Keycloakify 现有 account/admin 主题。
 
-### 决策 2：品牌色换新（提供 3 套玻璃方案，见 §4.2）
+### 决策 2：品牌色沿用现有 SeeZn 令牌（见 §4.2）
 
 ### 决策 3：公共站点纳入 P2 改造
 
 登录/账号/后台/邮件四个主题先交付，公共站点 Hero/FAQ/Footer 在 P2 用 Lucian 分区元素改造。
+
+---
+
+## 3.1 1.2.0 实现说明
+
+- 实际交付采用 **WebGL2 动态品牌背景 + CSS `backdrop-filter` 玻璃卡**，与可运行 demo 一致；没有引入 React 19 的 `@ui-sdk/react` 运行时（Keycloakify account/admin 仍锁 React 18）。
+- 登录页：左右分屏 hero（≤980px 隐藏），WebGL 背景，玻璃卡、玻璃主按钮、Lucian 登录表单/Passkey/社交/语言切换。
+- 账号中心 / 管理后台：同一套 `--sz-glass-*` 令牌与 CSS 玻璃表面，无 WebGL。
+- 公共站点 P2 未在本版本实施；邮件主题沿用 1.0.x 品牌模板。
+- 发布：v1.2.0（2026-12-15），acceptance run 45 全绿。
 
 ---
 
