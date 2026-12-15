@@ -71,6 +71,16 @@ test.describe("authentication", () => {
     test("liquid glass login shell renders", async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 1000 });
         await page.goto(authUrl());
+        const debug = await page.evaluate(() => ({
+            root: Boolean(document.querySelector(".login-pf-page")),
+            hero: Boolean(document.querySelector(".sz-login-hero")),
+            canvas: Boolean(document.querySelector(".sz-glass-bg")),
+            body: document.body.className,
+            html: document.documentElement.className,
+            pageId: (window as Window & { kcContext?: { pageId?: string } }).kcContext?.pageId,
+            headerParent: document.querySelector("#kc-header")?.parentElement?.className
+        }));
+        expect(debug.hero, JSON.stringify(debug)).toBe(true);
         await expect(page.locator(".sz-login-hero")).toBeVisible();
         await expect(page.locator(".sz-glass-bg")).toBeVisible();
         await expect(page.locator(".card-pf")).toBeVisible();
