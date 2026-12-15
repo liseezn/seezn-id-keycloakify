@@ -71,6 +71,8 @@ test.describe("authentication", () => {
     test("liquid glass login shell renders", async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 1000 });
         await page.goto(authUrl());
+        await expect(page.locator("#kc-header-wrapper")).toContainText("SeeZn ID");
+        await page.waitForTimeout(600);
         const debug = await page.evaluate(() => ({
             root: Boolean(document.querySelector(".login-pf-page")),
             hero: Boolean(document.querySelector(".sz-login-hero")),
@@ -78,7 +80,8 @@ test.describe("authentication", () => {
             body: document.body.className,
             html: document.documentElement.className,
             pageId: (window as Window & { kcContext?: { pageId?: string } }).kcContext?.pageId,
-            headerParent: document.querySelector("#kc-header")?.parentElement?.className
+            headerParent: document.querySelector("#kc-header")?.parentElement?.className,
+            split: document.querySelector(".login-pf-page")?.className
         }));
         expect(debug.hero, JSON.stringify(debug)).toBe(true);
         await expect(page.locator(".sz-login-hero")).toBeVisible();
