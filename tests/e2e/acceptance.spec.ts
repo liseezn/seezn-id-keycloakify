@@ -68,6 +68,19 @@ test.describe("authentication", () => {
         expect(overflow).toBeLessThanOrEqual(0);
     });
 
+    test("liquid glass login shell renders", async ({ page }) => {
+        await page.setViewportSize({ width: 1440, height: 1000 });
+        await page.goto(authUrl());
+        await expect(page.locator(".sz-login-hero")).toBeVisible();
+        await expect(page.locator(".sz-glass-bg")).toBeVisible();
+        await expect(page.locator(".card-pf")).toBeVisible();
+        const backdrop = await page
+            .locator(".card-pf")
+            .evaluate(element => getComputedStyle(element).backdropFilter);
+        expect(backdrop).toContain("blur");
+        await page.screenshot({ path: `${SHOTS}/login-1.2.0.png`, fullPage: true });
+    });
+
     test("invalid credentials keep Keycloak error semantics", async ({ page }) => {
         await submitLogin(page, "alice", "wrong-password");
         const error = page
