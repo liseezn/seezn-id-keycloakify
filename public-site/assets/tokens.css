@@ -24,6 +24,16 @@
     --sz-warning-border: #f2d7a7;
     --sz-radius: 10px;
     --sz-radius-lg: 16px;
+    --sz-radius-glass: 30px;
+    --sz-glass: rgba(255, 255, 255, 0.56);
+    --sz-glass-2: rgba(255, 255, 255, 0.42);
+    --sz-glass-border: rgba(255, 255, 255, 0.86);
+    --sz-glass-hi: rgba(255, 255, 255, 0.98);
+    --sz-glass-shadow: rgba(18, 58, 112, 0.22);
+    --sz-glass-g1: rgba(255, 255, 255, 0.56);
+    --sz-glass-g2: rgba(255, 255, 255, 0.16);
+    --sz-glass-g3: rgba(255, 255, 255, 0.42);
+    --sz-mint: #1f9d55;
     --sz-font: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
         "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }

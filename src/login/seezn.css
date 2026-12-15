@@ -948,3 +948,350 @@ input:focus-visible,
     font-weight: 600;
     line-height: 1;
 }
+
+/* ==========================================================================
+   SeeZn ID 1.2.0 — liquid glass login
+   The WebGL backdrop paints brand light fields; the card samples them with
+   backdrop-filter. Only the login page gets the split hero layout.
+   ========================================================================== */
+
+html.login-pf {
+    background: #eef2f8 !important;
+}
+
+html.login-pf body.seezn-body {
+    background:
+        radial-gradient(680px 460px at 14% 20%, color-mix(in srgb, var(--sz-accent) 32%, transparent), transparent 64%),
+        radial-gradient(560px 420px at 86% 10%, color-mix(in srgb, #5ab0ff 28%, transparent), transparent 64%),
+        linear-gradient(180deg, #f4f7fc, #eef2f8) !important;
+}
+
+.sz-glass-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.sz-glass-bg.is-unavailable {
+    display: none;
+}
+
+.login-pf-page.sz-login-split {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 420px);
+    grid-template-areas:
+        "header header"
+        "hero card";
+    align-items: center;
+    justify-content: center;
+    gap: 0 56px;
+    max-width: 1160px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0 24px 40px !important;
+    background: transparent !important;
+}
+
+.login-pf-page.sz-login-split #kc-header,
+.login-pf-page.sz-login-split .kc-header {
+    grid-area: header;
+    padding: 14px 0;
+    border-bottom-color: color-mix(in srgb, var(--sz-border) 55%, transparent);
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.sz-login-hero {
+    grid-area: hero;
+    max-width: 540px;
+    color: var(--sz-text);
+}
+
+.sz-login-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border: 1px solid var(--sz-glass-border);
+    border-radius: 999px;
+    background: var(--sz-glass-2);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    color: var(--sz-body);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.sz-login-hero-badge i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sz-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--sz-accent) 16%, transparent);
+}
+
+.sz-login-hero h1 {
+    margin: 18px 0 14px;
+    color: var(--sz-text);
+    font-family: var(--sz-font);
+    font-size: clamp(2.125rem, 4.3vw, 3.375rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+}
+
+.sz-login-hero h1 em {
+    color: var(--sz-accent);
+    font-style: normal;
+    white-space: nowrap;
+}
+
+.sz-login-hero p {
+    max-width: 440px;
+    margin: 0;
+    color: var(--sz-muted);
+    font-size: 0.90625rem;
+    line-height: 1.75;
+}
+
+.sz-login-hero-features {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sz-login-hero-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.sz-login-hero-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--sz-glass-border);
+    border-radius: 11px;
+    background: var(--sz-glass-2);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: var(--sz-accent);
+}
+
+.sz-login-hero-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.sz-login-hero-features b {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--sz-text);
+    font-size: 0.84375rem;
+    font-weight: 700;
+}
+
+.sz-login-hero-features small {
+    display: block;
+    color: var(--sz-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.sz-login-hero-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 28px;
+    color: var(--sz-muted);
+    font-size: 0.6875rem;
+}
+
+.login-pf-page.sz-login-split .card-pf {
+    position: relative;
+    grid-area: card;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100% !important;
+    max-width: 420px;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 28px 28px 20px !important;
+    border: 0 !important;
+    border-radius: var(--sz-radius-glass) !important;
+    background: linear-gradient(150deg, var(--sz-glass-g1), var(--sz-glass-g2) 58%, var(--sz-glass-g3)) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(210%);
+    backdrop-filter: blur(32px) saturate(210%);
+    box-shadow:
+        inset 0 2px 0 var(--sz-glass-hi),
+        inset 0 -26px 44px -30px var(--sz-glass-hi),
+        inset 0 0 0 1px var(--sz-glass-border),
+        0 40px 90px -40px var(--sz-glass-shadow),
+        0 10px 28px -16px var(--sz-glass-shadow) !important;
+    text-align: left;
+}
+
+.login-pf-page.sz-login-split .card-pf::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    height: 190px;
+    background: radial-gradient(130% 85% at 50% -18%, rgba(255, 255, 255, 0.55), transparent 70%);
+    pointer-events: none;
+}
+
+.login-pf-page.sz-login-split .card-pf::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(300px 200px at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.5), transparent 68%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.login-pf-page.sz-login-split .card-pf:hover::after {
+    opacity: 1;
+}
+
+.login-pf-page.sz-login-split .card-pf > * {
+    position: relative;
+    z-index: 1;
+}
+
+.login-pf-page.sz-login-split .login-pf-header {
+    text-align: left;
+}
+
+.login-pf-page.sz-login-split #kc-page-title {
+    margin: 10px 0 6px !important;
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    text-align: left;
+}
+
+.login-pf-page.sz-login-split .sz-subtitle {
+    margin: 0 0 22px;
+    text-align: left;
+}
+
+.login-pf-page.sz-login-split .sz-field .MuiOutlinedInput-root {
+    border-radius: 14px;
+    background: var(--sz-glass-2);
+    box-shadow: inset 0 0 0 1px var(--sz-border);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.login-pf-page.sz-login-split .sz-field .MuiOutlinedInput-notchedOutline {
+    border: 0;
+}
+
+.login-pf-page.sz-login-split .sz-field .MuiOutlinedInput-root.Mui-focused {
+    box-shadow:
+        inset 0 0 0 1.5px var(--sz-accent),
+        0 0 0 4px color-mix(in srgb, var(--sz-accent) 18%, transparent);
+}
+
+.login-pf-page.sz-login-split #kc-login {
+    height: 54px;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background:
+        linear-gradient(
+            150deg,
+            color-mix(in srgb, var(--sz-accent) 16%, var(--sz-glass-g1)),
+            var(--sz-glass-g2) 58%,
+            color-mix(in srgb, var(--sz-accent) 12%, var(--sz-glass-g3))
+        ) !important;
+    color: var(--sz-text) !important;
+    font-size: 0.96875rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+    text-transform: none !important;
+    -webkit-backdrop-filter: blur(20px) saturate(200%);
+    backdrop-filter: blur(20px) saturate(200%);
+    box-shadow:
+        inset 0 1.5px 0 var(--sz-glass-hi),
+        inset 0 0 0 1px var(--sz-glass-border),
+        0 20px 40px -22px var(--sz-glass-shadow) !important;
+}
+
+.login-pf-page.sz-login-split #kc-login:hover {
+    filter: brightness(1.03);
+}
+
+.login-pf-page.sz-login-split #kc-login .MuiButton-label {
+    color: var(--sz-text);
+}
+
+.login-pf-page.sz-login-split .sz-webauthn {
+    min-height: 48px !important;
+    border-radius: 14px !important;
+    border-color: var(--sz-border) !important;
+    background: var(--sz-glass-2) !important;
+    color: var(--sz-text) !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.login-pf-page.sz-login-split .sz-social-button {
+    min-height: 46px !important;
+    border-radius: 12px !important;
+    border-color: var(--sz-border) !important;
+    background: var(--sz-glass-2) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.login-pf-page.sz-login-split .sz-footer {
+    border-top-color: color-mix(in srgb, var(--sz-border) 55%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+    .login-pf-page.sz-login-split .card-pf::before {
+        background: radial-gradient(130% 85% at 50% -18%, rgba(255, 255, 255, 0.18), transparent 70%);
+    }
+
+    .login-pf-page.sz-login-split .card-pf::after {
+        background: radial-gradient(300px 200px at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.2), transparent 68%);
+    }
+}
+
+@media (max-width: 980px) {
+    .login-pf-page.sz-login-split {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "header"
+            "card";
+        gap: 0;
+        min-height: 0;
+        padding: 0 16px 32px !important;
+    }
+
+    .sz-login-hero {
+        display: none;
+    }
+
+    .login-pf-page.sz-login-split .card-pf {
+        max-width: 420px;
+        margin: 18px auto 0 !important;
+    }
+}

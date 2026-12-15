@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { FileText, Home, Scale } from "lucide-react";
 import Template from "keycloakify/login/Template";
 import { AuthFooter } from "./components/AuthFooter";
+import { GlassBackdrop } from "./components/GlassBackdrop";
+import { LoginHero } from "./components/LoginHero";
 
 /**
  * Wraps the official Keycloakify Template so every page keeps Keycloak's
@@ -43,8 +45,24 @@ function LoginNav({ locale }: { locale?: string }) {
 export function SeeZnTemplate(props: ComponentProps<typeof Template>) {
     const locale = props.i18n?.currentLanguage?.languageTag;
 
+    useEffect(() => {
+        const card = document.querySelector<HTMLElement>(".card-pf");
+        if (!card) {
+            return;
+        }
+        const onPointerMove = (event: PointerEvent) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--mx", `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+            card.style.setProperty("--my", `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+        };
+        card.addEventListener("pointermove", onPointerMove);
+        return () => card.removeEventListener("pointermove", onPointerMove);
+    }, []);
+
     return (
         <>
+            <GlassBackdrop />
+            <LoginHero locale={locale} pageId={props.kcContext?.pageId} />
             <LoginNav locale={locale} />
             <Template
             {...props}
