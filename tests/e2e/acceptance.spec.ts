@@ -62,6 +62,7 @@ test.describe("authentication", () => {
         await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
 
         await page.setViewportSize({ width: 390, height: 844 });
+        await expect(page.locator(".sz-login-hero")).toBeHidden();
         const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth - window.innerWidth
         );
@@ -73,17 +74,6 @@ test.describe("authentication", () => {
         await page.goto(authUrl());
         await expect(page.locator("#kc-header-wrapper")).toContainText("SeeZn ID");
         await page.waitForTimeout(600);
-        const debug = await page.evaluate(() => ({
-            root: Boolean(document.querySelector(".login-pf-page")),
-            hero: Boolean(document.querySelector(".sz-login-hero")),
-            canvas: Boolean(document.querySelector(".sz-glass-bg")),
-            body: document.body.className,
-            html: document.documentElement.className,
-            pageId: (window as Window & { kcContext?: { pageId?: string } }).kcContext?.pageId,
-            headerParent: document.querySelector("#kc-header")?.parentElement?.className,
-            split: document.querySelector(".login-pf-page")?.className
-        }));
-        expect(debug.hero, JSON.stringify(debug)).toBe(true);
         await expect(page.locator(".sz-login-hero")).toBeVisible();
         await expect(page.locator(".sz-glass-bg")).toBeVisible();
         await expect(page.locator(".card-pf")).toBeVisible();
@@ -91,6 +81,15 @@ test.describe("authentication", () => {
             .locator(".card-pf")
             .evaluate(element => getComputedStyle(element).backdropFilter);
         expect(backdrop).toContain("blur");
+        const heroBox = await page.locator(".sz-login-hero").boundingBox();
+        const cardBox = await page.locator(".card-pf").boundingBox();
+        expect(heroBox).not.toBeNull();
+        expect(cardBox).not.toBeNull();
+        expect(heroBox!.x + heroBox!.width).toBeLessThanOrEqual(cardBox!.x);
+        const loginButton = await page
+            .locator("#kc-login")
+            .evaluate(element => getComputedStyle(element).borderRadius);
+        expect(loginButton).toContain("999px");
         await page.screenshot({ path: `${SHOTS}/login-1.2.0.png`, fullPage: true });
     });
 
