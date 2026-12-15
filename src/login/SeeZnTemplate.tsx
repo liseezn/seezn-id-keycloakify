@@ -46,17 +46,38 @@ export function SeeZnTemplate(props: ComponentProps<typeof Template>) {
     const locale = props.i18n?.currentLanguage?.languageTag;
 
     useEffect(() => {
-        const card = document.querySelector<HTMLElement>(".card-pf");
-        if (!card) {
-            return;
-        }
-        const onPointerMove = (event: PointerEvent) => {
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty("--mx", `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
-            card.style.setProperty("--my", `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+        let card = document.querySelector<HTMLElement>(".card-pf");
+        let observer: MutationObserver | undefined;
+        let onPointerMove: ((event: PointerEvent) => void) | undefined;
+
+        const attach = (element: HTMLElement) => {
+            onPointerMove = (event: PointerEvent) => {
+                const rect = element.getBoundingClientRect();
+                element.style.setProperty("--mx", `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+                element.style.setProperty("--my", `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+            };
+            element.addEventListener("pointermove", onPointerMove);
         };
-        card.addEventListener("pointermove", onPointerMove);
-        return () => card.removeEventListener("pointermove", onPointerMove);
+
+        if (card) {
+            attach(card);
+        } else {
+            observer = new MutationObserver(() => {
+                card = document.querySelector<HTMLElement>(".card-pf");
+                if (card) {
+                    observer?.disconnect();
+                    attach(card);
+                }
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
+        }
+
+        return () => {
+            observer?.disconnect();
+            if (card && onPointerMove) {
+                card.removeEventListener("pointermove", onPointerMove);
+            }
+        };
     }, []);
 
     return (

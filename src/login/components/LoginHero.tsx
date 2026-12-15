@@ -19,14 +19,33 @@ export function LoginHero({ locale, pageId }: LoginHeroProps) {
         if (!isLogin) {
             return;
         }
-        const host = document.querySelector<HTMLElement>(".login-pf-page");
-        if (!host) {
-            return;
+
+        let host = document.querySelector<HTMLElement>(".login-pf-page");
+        let observer: MutationObserver | undefined;
+
+        const attach = (element: HTMLElement) => {
+            element.classList.add("sz-login-split");
+            setContainer(element);
+        };
+
+        if (host) {
+            attach(host);
+        } else {
+            // The Keycloakify Template renders null until its async initialization
+            // finishes, so the login shell can appear after this component mounts.
+            observer = new MutationObserver(() => {
+                host = document.querySelector<HTMLElement>(".login-pf-page");
+                if (host) {
+                    observer?.disconnect();
+                    attach(host);
+                }
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
         }
-        host.classList.add("sz-login-split");
-        setContainer(host);
+
         return () => {
-            host.classList.remove("sz-login-split");
+            observer?.disconnect();
+            host?.classList.remove("sz-login-split");
         };
     }, [isLogin]);
 
