@@ -740,3 +740,229 @@ option {
         padding: 24px 16px 32px;
     }
 }
+
+/* ==========================================================================
+   SeeZn ID 1.1.16 — responsive navigation
+   Desktop: logo / horizontal nav / user actions (>=768px)
+   Mobile (<768px): 44px menu button + right drawer with overlay, ESC and
+   body scroll lock. See docs/NAVIGATION.md for the interaction spec.
+   ========================================================================== */
+
+.sz-account-header {
+    min-height: 64px;
+}
+
+.sz-account-header-inner {
+    min-height: 64px;
+}
+
+.sz-account-nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--sz-border);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--sz-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sz-account-nav-toggle:hover {
+    background: var(--sz-muted-bg);
+}
+
+.sz-account-nav-overlay {
+    display: none;
+}
+
+.sz-account-nav-drawer {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .sz-account-header-inner {
+        flex-wrap: nowrap;
+        padding: 10px 24px;
+    }
+
+    .sz-account-nav {
+        order: initial;
+        flex: 1 1 auto;
+    }
+
+    .sz-account-nav-list {
+        display: flex;
+        width: auto;
+        max-height: none;
+        overflow: visible;
+        flex-direction: row;
+        align-items: center;
+        padding: 0;
+    }
+
+    .sz-account-nav-toggle {
+        display: none !important;
+    }
+
+    .sz-account-nav-item {
+        width: auto;
+        min-height: 36px;
+        justify-content: center;
+        border-radius: 999px;
+        padding: 7px 11px;
+        font-size: 0.8125rem;
+    }
+
+    .sz-account-nav-group .sz-account-nav-submenu {
+        position: absolute;
+        display: none;
+        min-width: 220px;
+        margin: 0;
+        padding: 6px;
+        border: 1px solid var(--sz-border);
+        border-radius: 12px;
+        background: var(--sz-surface);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    }
+
+    .sz-account-nav-group.is-open .sz-account-nav-submenu {
+        display: block;
+    }
+
+    .sz-account-nav-drawer,
+    .sz-account-nav-overlay {
+        display: none !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .sz-account-header-inner {
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding: 10px 16px;
+    }
+
+    .sz-account-brand {
+        order: 1;
+        flex: none;
+    }
+
+    .sz-account-header-actions {
+        order: 2;
+        margin-left: auto;
+        gap: 6px;
+    }
+
+    .sz-account-nav {
+        order: 3;
+        flex: 0 0 auto;
+        min-width: 0;
+    }
+
+    .sz-account-nav-list {
+        display: none !important;
+    }
+
+    .sz-account-nav-toggle {
+        display: inline-flex;
+    }
+
+    .sz-account-nav-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 150;
+        display: block;
+        background: rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+    }
+
+    .sz-account-nav-overlay.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .sz-account-nav-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 200;
+        display: block;
+        width: min(320px, 85vw);
+        height: 100vh;
+        height: 100dvh;
+        padding: 20px;
+        overflow-y: auto;
+        background: var(--sz-surface);
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+        transform: translateX(100%);
+        transition: transform 0.25s ease;
+    }
+
+    .sz-account-nav-drawer.is-open {
+        transform: translateX(0);
+    }
+
+    .sz-account-nav-drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        font-size: 1rem;
+    }
+
+    .sz-account-nav-drawer-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--sz-muted-bg);
+        color: var(--sz-text);
+        cursor: pointer;
+    }
+
+    .sz-account-nav-drawer-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .sz-account-nav-drawer-list .sz-account-nav-item {
+        width: 100%;
+        min-height: 44px;
+        justify-content: flex-start;
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    .sz-account-nav-drawer-list .sz-account-nav-group .sz-account-nav-submenu {
+        position: static;
+        display: none;
+        min-width: 0;
+        margin: 2px 0 6px 12px;
+        padding: 0 0 0 12px;
+        border: 0;
+        border-left: 1px solid var(--sz-border);
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .sz-account-nav-drawer-list .sz-account-nav-group.is-open .sz-account-nav-submenu {
+        display: block;
+    }
+}

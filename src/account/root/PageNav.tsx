@@ -1,8 +1,11 @@
 /**
- * Horizontal SeeZn navigation for the account center.
+ * Responsive SeeZn navigation for the account center.
  *
- * The menu data still comes from Keycloak's account content (feature flags
- * included); only its presentation and grouping are redesigned.
+ * Desktop: logo / horizontal nav / user actions.
+ * Mobile (<768px): 44px hamburger button + right-side drawer with overlay,
+ * Escape/backdrop close, focus handling and body scroll lock.
+ *
+ * Menu data still comes from Keycloak's account content (feature flags included).
  */
 
 /* eslint-disable */
@@ -11,7 +14,7 @@
 
 import { useEnvironment } from "../../shared/keycloak-ui-shared";
 import { Spinner } from "../../shared/@patternfly/react-core";
-import { Suspense, useMemo, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { matchPath, useHref, useLinkClickHandler, useLocation } from "react-router-dom";
 import {
@@ -20,7 +23,6 @@ import {
     Building2,
     ChevronDown,
     FolderOpen,
-    Home,
     Menu,
     ShieldCheck,
     UserRound,
@@ -77,9 +79,10 @@ function isVisible(menuItem: MenuItem, environment: AccountEnvironment): boolean
 type LinkProps = {
     menuItem: RootMenuItem;
     onNavigate: () => void;
+    inDrawer?: boolean;
 };
 
-function NavLink({ menuItem, onNavigate }: LinkProps) {
+function NavLink({ menuItem, onNavigate, inDrawer = false }: LinkProps) {
     const { environment } = useEnvironment<AccountEnvironment>();
     const { pathname, search } = useLocation();
     const { t } = useTranslation();
@@ -94,7 +97,7 @@ function NavLink({ menuItem, onNavigate }: LinkProps) {
                 href={href}
                 className={`sz-account-nav-item${isActive ? " is-active" : ""}`}
                 aria-current={isActive ? "page" : undefined}
-                data-testid={menuItem.path}
+                data-testid={inDrawer ? undefined : menuItem.path}
                 onClick={event => {
                     handleClick(event);
                     onNavigate();
@@ -115,6 +118,8 @@ export const PageNav = () => {
     const { pathname } = useLocation();
     const { t, i18n } = useTranslation();
     const zh = (i18n.language || "").toLowerCase().startsWith("zh");
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+    const closeButtonRef = useRef<HTMLButtonElement>(null);
 
     usePromise(signal => fetchContentJson({ signal, context }), setMenuItems);
 
@@ -128,85 +133,142 @@ export const PageNav = () => {
         setOpenGroup(null);
     };
 
+    useEffect(() => {
+        if (!isMenuOpen) {
+            return;
+        }
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                closeAll();
+            }
+        };
+        document.addEventListener("keydown", onKeyDown);
+        closeButtonRef.current?.focus();
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            document.removeEventListener("keydown", onKeyDown);
+            menuButtonRef.current?.focus();
+        };
+    }, [isMenuOpen]);
+
+    useEffect(() => {
+        const media = window.matchMedia("(min-width: 768px)");
+        const onChange = () => {
+            if (media.matches) {
+                closeAll();
+            }
+        };
+        media.addEventListener("change", onChange);
+        return () => media.removeEventListener("change", onChange);
+    }, []);
+
+    const renderItems = (inDrawer: boolean) =>
+        visibleItems?.map(menuItem => {
+            if ("children" in menuItem) {
+                const children = menuItem.children.filter(child =>
+                    isVisible(child, context.environment)
+                );
+                if (children.length === 0) {
+                    return null;
+                }
+                const isActive = matchMenuItem(pathname, menuItem, context.environment.baseUrl);
+                const isOpen = openGroup === menuItem.label;
+
+                return (
+                    <li
+                        key={menuItem.label}
+                        className={`sz-account-nav-group${isOpen ? " is-open" : ""}`}
+                    >
+                        <button
+                            type="button"
+                            className={`sz-account-nav-item${isActive ? " is-active" : ""}`}
+                            aria-expanded={isOpen}
+                            data-testid={
+                                inDrawer ? `drawer-${menuItem.label}` : menuItem.label
+                            }
+                            onClick={() => setOpenGroup(isOpen ? null : menuItem.label)}
+                        >
+                            {ICONS[menuItem.label]}
+                            <span>{t(menuItem.label)}</span>
+                            <ChevronDown size={14} className="sz-account-nav-chevron" />
+                        </button>
+                        <ul className="sz-account-nav-submenu">
+                            {children.map(child => (
+                                <NavLink
+                                    key={child.label}
+                                    menuItem={child}
+                                    onNavigate={closeAll}
+                                    inDrawer={inDrawer}
+                                />
+                            ))}
+                        </ul>
+                    </li>
+                );
+            }
+
+            return (
+                <NavLink
+                    key={menuItem.label}
+                    menuItem={menuItem}
+                    onNavigate={closeAll}
+                    inDrawer={inDrawer}
+                />
+            );
+        });
+
     return (
-        <nav className="sz-account-nav" aria-label="SeeZn ID">
-            <div className="sz-account-nav-inner">
+        <>
+            <nav className="sz-account-nav" aria-label="SeeZn ID">
                 <button
+                    ref={menuButtonRef}
                     type="button"
                     className="sz-account-nav-toggle"
+                    aria-label={zh ? "打开导航" : "Open navigation"}
                     aria-expanded={isMenuOpen}
-                    aria-controls="sz-account-nav-list"
-                    onClick={() => setIsMenuOpen(open => !open)}
+                    aria-controls="sz-account-nav-drawer"
+                    onClick={() => setIsMenuOpen(true)}
                 >
-                    {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
-                    <span>{isMenuOpen ? (zh ? "收起" : "Close") : zh ? "菜单" : "Menu"}</span>
+                    <Menu size={20} aria-hidden="true" />
+                    <span>{zh ? "菜单" : "Menu"}</span>
                 </button>
 
                 <Suspense fallback={<Spinner size="md" />}>
-                    <ul
-                        id="sz-account-nav-list"
-                        className={`sz-account-nav-list${isMenuOpen ? " is-open" : ""}`}
-                    >
-                        {visibleItems?.map(menuItem => {
-                            if ("children" in menuItem) {
-                                const children = menuItem.children.filter(child =>
-                                    isVisible(child, context.environment)
-                                );
-                                if (children.length === 0) {
-                                    return null;
-                                }
-                                const isActive = matchMenuItem(
-                                    pathname,
-                                    menuItem,
-                                    context.environment.baseUrl
-                                );
-                                const isOpen = openGroup === menuItem.label;
-
-                                return (
-                                    <li
-                                        key={menuItem.label}
-                                        className={`sz-account-nav-group${isOpen ? " is-open" : ""}`}
-                                    >
-                                        <button
-                                            type="button"
-                                            className={`sz-account-nav-item${isActive ? " is-active" : ""}`}
-                                            aria-expanded={isOpen}
-                                            data-testid={menuItem.label}
-                                            onClick={() =>
-                                                setOpenGroup(isOpen ? null : menuItem.label)
-                                            }
-                                        >
-                                            {ICONS[menuItem.label]}
-                                            <span>{t(menuItem.label)}</span>
-                                            <ChevronDown
-                                                size={14}
-                                                className="sz-account-nav-chevron"
-                                            />
-                                        </button>
-                                        <ul className="sz-account-nav-submenu">
-                                            {children.map(child => (
-                                                <NavLink
-                                                    key={child.label}
-                                                    menuItem={child}
-                                                    onNavigate={closeAll}
-                                                />
-                                            ))}
-                                        </ul>
-                                    </li>
-                                );
-                            }
-
-                            return (
-                                <NavLink
-                                    key={menuItem.label}
-                                    menuItem={menuItem}
-                                    onNavigate={closeAll}
-                                />
-                            );
-                        })}
+                    <ul id="sz-account-nav-list" className="sz-account-nav-list">
+                        {renderItems(false)}
                     </ul>
                 </Suspense>
-            </div>
-        </nav>
+            </nav>
+
+            <div
+                className={`sz-account-nav-overlay${isMenuOpen ? " is-open" : ""}`}
+                aria-hidden="true"
+                onClick={closeAll}
+            />
+
+            <aside
+                id="sz-account-nav-drawer"
+                className={`sz-account-nav-drawer${isMenuOpen ? " is-open" : ""}`}
+                aria-hidden={!isMenuOpen}
+                aria-label={zh ? "移动端导航" : "Mobile navigation"}
+            >
+                <div className="sz-account-nav-drawer-header">
+                    <strong>{zh ? "菜单" : "Menu"}</strong>
+                    <button
+                        ref={closeButtonRef}
+                        type="button"
+                        className="sz-account-nav-drawer-close"
+                        aria-label={zh ? "关闭菜单" : "Close menu"}
+                        onClick={closeAll}
+                    >
+                        <X size={22} aria-hidden="true" />
+                    </button>
+                </div>
+                <Suspense fallback={<Spinner size="md" />}>
+                    <ul className="sz-account-nav-drawer-list">{renderItems(true)}</ul>
+                </Suspense>
+            </aside>
+        </>
     );
 };

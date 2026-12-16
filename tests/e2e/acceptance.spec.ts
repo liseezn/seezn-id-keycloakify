@@ -120,6 +120,35 @@ test.describe("authentication", () => {
         await page.screenshot({ path: `${SHOTS}/account-mobile-dark.png`, fullPage: true });
     });
 
+    test("mobile navigation drawer opens, locks scroll and closes", async ({ page }) => {
+        await stubCallback(page);
+        await startLogin(page, "alice");
+        await page.waitForTimeout(800);
+        await page.goto(`${KC}/realms/seezn/account/`);
+        await page.setViewportSize({ width: 390, height: 844 });
+
+        const toggle = page.locator(".sz-account-nav-toggle");
+        await expect(toggle).toBeVisible();
+        await expect(page.locator(".sz-account-nav-list")).toBeHidden();
+        await toggle.click();
+
+        const drawer = page.locator("#sz-account-nav-drawer");
+        await expect(drawer).toHaveClass(/is-open/);
+        await expect(drawer).toHaveAttribute("aria-hidden", "false");
+        await expect(page.locator(".sz-account-nav-overlay")).toHaveClass(/is-open/);
+        await expect(toggle).toHaveAttribute("aria-expanded", "true");
+        expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+
+        await page.keyboard.press("Escape");
+        await expect(drawer).not.toHaveClass(/is-open/);
+        await expect(drawer).toHaveAttribute("aria-hidden", "true");
+        expect(await page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
+
+        await toggle.click();
+        await page.locator(".sz-account-nav-drawer-close").click();
+        await expect(drawer).not.toHaveClass(/is-open/);
+    });
+
     test("account unknown route shows the branded 404 page", async ({ page }) => {
         await stubCallback(page);
         await startLogin(page, "alice");

@@ -47,9 +47,13 @@ export const ThemeSettingsTab = ({ realm, save }: ThemeSettingsTabProps) => {
         key: theme.name,
         value: theme.name,
         description:
-            theme.name === "seezn-id"
-                ? `SeeZn ID v${seeznVersion}`
-                : theme.description
+            theme.name === "seezn-id-v1-1-16"
+                ? "SeeZn ID v1.1.16"
+                : theme.name === "seezn-id-v2-0-0"
+                  ? "SeeZn ID v2.0.0"
+                  : theme.name === "seezn-id"
+                    ? `SeeZn ID v${seeznVersion}`
+                    : theme.description
     });
 
     return (

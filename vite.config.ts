@@ -9,7 +9,7 @@ export default defineConfig({
         keycloakify({
             // Registered theme name inside the JAR; also the value to pick in
             // Realm Settings → Themes → Login theme.
-            themeName: "seezn-id",
+            themeName: process.env.THEME_NAME ?? "seezn-id-v1-1-16",
             accountThemeImplementation: "Single-Page"
         })
     ]

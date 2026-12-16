@@ -125,8 +125,8 @@ export default async function globalSetup() {
         body: JSON.stringify({
             ...master,
             displayName: "SeeZn ID",
-            loginTheme: "seezn-id",
-            adminTheme: "seezn-id"
+            loginTheme: "seezn-id-v1-1-16",
+            adminTheme: "seezn-id-v1-1-16"
         })
     });
 
@@ -134,17 +134,17 @@ export default async function globalSetup() {
     const realm = await realmResponse.json();
 
     const problems = [];
-    if (realm.loginTheme !== "seezn-id") {
-        problems.push(`loginTheme is "${realm.loginTheme}", expected "seezn-id"`);
+    if (realm.loginTheme !== "seezn-id-v1-1-16") {
+        problems.push(`loginTheme is "${realm.loginTheme}", expected "seezn-id-v1-1-16"`);
     }
-    if (realm.accountTheme !== "seezn-id") {
-        problems.push(`accountTheme is "${realm.accountTheme}", expected "seezn-id"`);
+    if (realm.accountTheme !== "seezn-id-v1-1-16") {
+        problems.push(`accountTheme is "${realm.accountTheme}", expected "seezn-id-v1-1-16"`);
     }
-    if (realm.adminTheme !== "seezn-id") {
-        problems.push(`adminTheme is "${realm.adminTheme}", expected "seezn-id"`);
+    if (realm.adminTheme !== "seezn-id-v1-1-16") {
+        problems.push(`adminTheme is "${realm.adminTheme}", expected "seezn-id-v1-1-16"`);
     }
-    if (realm.emailTheme !== "seezn-id") {
-        problems.push(`emailTheme is "${realm.emailTheme}", expected "seezn-id"`);
+    if (realm.emailTheme !== "seezn-id-v1-1-16") {
+        problems.push(`emailTheme is "${realm.emailTheme}", expected "seezn-id-v1-1-16"`);
     }
     for (const locale of ["en", "zh-CN"]) {
         if (!(realm.supportedLocales ?? []).includes(locale)) {

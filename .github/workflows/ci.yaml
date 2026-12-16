@@ -54,10 +54,10 @@ jobs:
           unzip -p "$JAR" META-INF/keycloak-themes.json | grep -q '"account"'
           unzip -p "$JAR" META-INF/keycloak-themes.json | grep -q '"admin"'
           unzip -p "$JAR" META-INF/keycloak-themes.json | grep -q '"email"'
-          unzip -l "$JAR" | grep -q 'theme/seezn-id/account/'
-          unzip -l "$JAR" | grep -q 'theme/seezn-id/admin/'
-          unzip -l "$JAR" | grep -q 'theme/seezn-id/email/'
-          unzip -l "$JAR" | grep -q 'theme/seezn-id/login/'
+          unzip -l "$JAR" | grep -q 'theme/seezn-id-v1-1-16/account/'
+          unzip -l "$JAR" | grep -q 'theme/seezn-id-v1-1-16/admin/'
+          unzip -l "$JAR" | grep -q 'theme/seezn-id-v1-1-16/email/'
+          unzip -l "$JAR" | grep -q 'theme/seezn-id-v1-1-16/login/'
           echo "theme types OK: login + account + admin + email"
 
       - name: Upload theme JAR
