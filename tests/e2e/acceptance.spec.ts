@@ -301,6 +301,18 @@ test.describe("admin console", () => {
         });
         await expect(page).toHaveTitle(/SeeZn ID/);
         await expect(page.locator(".sz-admin-version-label")).toContainText(/SeeZn ID v/);
+
+        await page.setViewportSize({ width: 390, height: 844 });
+        const toggle = page.locator(".sz-admin-topnav-toggle");
+        await expect(toggle).toBeVisible();
+        await toggle.click();
+        const drawer = page.locator("#sz-admin-nav-drawer");
+        await expect(drawer).toHaveClass(/is-open/);
+        await expect(drawer).toHaveAttribute("aria-hidden", "false");
+        await expect(page.locator(".sz-admin-nav-overlay")).toHaveClass(/is-open/);
+        expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+        await page.keyboard.press("Escape");
+        await expect(drawer).not.toHaveClass(/is-open/);
     });
 });
 
