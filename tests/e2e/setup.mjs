@@ -125,8 +125,8 @@ export default async function globalSetup() {
         body: JSON.stringify({
             ...master,
             displayName: "SeeZn ID",
-            loginTheme: "seezn-id-v2.0.0",
-            adminTheme: "seezn-id-v2.0.0"
+            loginTheme: "seezn-id-v2-0-0",
+            adminTheme: "seezn-id-v2-0-0"
         })
     });
 
@@ -134,17 +134,17 @@ export default async function globalSetup() {
     const realm = await realmResponse.json();
 
     const problems = [];
-    if (realm.loginTheme !== "seezn-id-v2.0.0") {
-        problems.push(`loginTheme is "${realm.loginTheme}", expected "seezn-id-v2.0.0"`);
+    if (realm.loginTheme !== "seezn-id-v2-0-0") {
+        problems.push(`loginTheme is "${realm.loginTheme}", expected "seezn-id-v2-0-0"`);
     }
-    if (realm.accountTheme !== "seezn-id-v2.0.0") {
-        problems.push(`accountTheme is "${realm.accountTheme}", expected "seezn-id-v2.0.0"`);
+    if (realm.accountTheme !== "seezn-id-v2-0-0") {
+        problems.push(`accountTheme is "${realm.accountTheme}", expected "seezn-id-v2-0-0"`);
     }
-    if (realm.adminTheme !== "seezn-id-v2.0.0") {
-        problems.push(`adminTheme is "${realm.adminTheme}", expected "seezn-id-v2.0.0"`);
+    if (realm.adminTheme !== "seezn-id-v2-0-0") {
+        problems.push(`adminTheme is "${realm.adminTheme}", expected "seezn-id-v2-0-0"`);
     }
-    if (realm.emailTheme !== "seezn-id-v2.0.0") {
-        problems.push(`emailTheme is "${realm.emailTheme}", expected "seezn-id-v2.0.0"`);
+    if (realm.emailTheme !== "seezn-id-v2-0-0") {
+        problems.push(`emailTheme is "${realm.emailTheme}", expected "seezn-id-v2-0-0"`);
     }
     for (const locale of ["en", "zh-CN"]) {
         if (!(realm.supportedLocales ?? []).includes(locale)) {
