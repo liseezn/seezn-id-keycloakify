@@ -280,3 +280,150 @@ body {
         font-size: 0.75rem;
     }
 }
+
+/* ==========================================================================
+   SeeZn ID 1.1.16 — responsive admin navigation
+   ========================================================================== */
+
+.sz-admin-topnav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0 12px;
+    border: 1px solid var(--sz-border);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--sz-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sz-admin-nav-overlay,
+.sz-admin-nav-drawer {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .sz-admin-topnav-desktop {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        min-width: 0;
+    }
+
+    .sz-admin-topnav-toggle {
+        display: none !important;
+    }
+
+    .sz-admin-nav-overlay,
+    .sz-admin-nav-drawer {
+        display: none !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .sz-admin-topnav-desktop {
+        display: none;
+    }
+
+    .sz-admin-topnav-toggle {
+        display: inline-flex;
+    }
+
+    .sz-admin-nav-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 900;
+        display: block;
+        background: rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+    }
+
+    .sz-admin-nav-overlay.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .sz-admin-nav-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 950;
+        display: none;
+        width: min(320px, 85vw);
+        height: 100vh;
+        height: 100dvh;
+        padding: 20px;
+        overflow-y: auto;
+        background: var(--sz-surface);
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .sz-admin-nav-drawer.is-open {
+        display: block;
+        animation: sz-admin-drawer-in 0.25s ease;
+    }
+
+    .sz-admin-nav-drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+
+    .sz-admin-nav-drawer-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--sz-muted-bg);
+        color: var(--sz-text);
+        cursor: pointer;
+    }
+
+    .sz-admin-nav-drawer-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .sz-admin-nav-drawer-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        color: var(--sz-text);
+        font-size: 1rem;
+        text-decoration: none;
+    }
+
+    .sz-admin-nav-drawer-item:hover,
+    .sz-admin-nav-drawer-item.is-active {
+        background: var(--sz-muted-bg);
+        color: var(--sz-accent);
+    }
+}
+
+@keyframes sz-admin-drawer-in {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
