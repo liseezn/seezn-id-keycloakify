@@ -113,6 +113,7 @@ npm run dev        # Keycloak 主题前端（需 mock kcContext 或 Keycloakify 
 - [部署手册](docs/DEPLOYMENT.md)
 - [1Panel 安装、更新与运维教程](docs/1PANEL-THEME-GUIDE.md)
 - [测试与验收](docs/ACCEPTANCE.md)
+- [响应式导航规范](docs/NAVIGATION.md)
 
 ## 安全与合规
 
