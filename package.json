@@ -1,6 +1,6 @@
 {
     "name": "seezn-id-keycloakify",
-    "version": "1.2.0",
+    "version": "2.0.0",
     "description": "SeeZn ID Keycloakify login theme and static public pages",
     "repository": {
         "type": "git",

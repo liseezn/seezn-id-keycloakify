@@ -54,11 +54,11 @@ jobs:
           unzip -p "$JAR" META-INF/keycloak-themes.json | grep -q '"account"'
           unzip -p "$JAR" META-INF/keycloak-themes.json | grep -q '"admin"'
           unzip -p "$JAR" META-INF/keycloak-themes.json | grep -q '"email"'
-          unzip -l "$JAR" | grep -q 'theme/seezn-id/account/'
-          unzip -l "$JAR" | grep -q 'theme/seezn-id/admin/'
-          unzip -l "$JAR" | grep -q 'theme/seezn-id/email/'
-          unzip -l "$JAR" | grep -q 'theme/seezn-id/login/'
-          echo "theme types OK: login + account + admin + email"
+          unzip -l "$JAR" | grep -q 'theme/seezn-id-v2.0.0/account/'
+          unzip -l "$JAR" | grep -q 'theme/seezn-id-v2.0.0/admin/'
+          unzip -l "$JAR" | grep -q 'theme/seezn-id-v2.0.0/email/'
+          unzip -l "$JAR" | grep -q 'theme/seezn-id-v2.0.0/login/'
+          echo "theme types OK: login + account + admin + email (seezn-id-v2.0.0)"
 
       - name: Upload theme JAR
         uses: actions/upload-artifact@v4
