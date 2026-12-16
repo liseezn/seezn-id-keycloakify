@@ -77,7 +77,7 @@ sha256sum seezn-id-theme.jar
 2.0.0 的 SHA256：
 
 ```text
-6dc78e17ee62767f6067c5010e4952b5d194024211341d758e9df6f428796ea6
+974bde6ac5389fd53df7761d5d505e98ce0d47fe18daade2bacab76ee404a38c
 ```
 
 检查是文件而不是目录：
@@ -159,14 +159,14 @@ https://auth.liseezn.top/admin/
 2. **Realm settings → Themes**；
 3. 设置：
 
-   - **Login theme** = `seezn-id`
-   - **Account theme** = `seezn-id`
-   - Email theme 不改
-   - Admin theme 不改（管理员后台不在主题范围）
+   - **Login theme** = `seezn-id-v2-0-0`
+   - **Account theme** = `seezn-id-v2-0-0`
+   - **Email theme** = `seezn-id-v2-0-0`
+   - **Admin theme** = `seezn-id-v2-0-0`
 
 4. Save。
 
-如果下拉框没有 `seezn-id`：
+如果下拉框没有 `seezn-id-v2-0-0`：
 
 ```bash
 docker logs --tail=150 keycloak 2>&1 | grep -i -E 'theme|error|warn'
@@ -383,6 +383,21 @@ curl -s -o /dev/null -w '%{http_code} /realms/seezn/\n' https://auth.liseezn.top
 - 不要给认证路径启用“缓存一切”
 
 ---
+
+## 4.1 多版本主题共存（1.1.16 / 2.0.0）
+
+主题名带版本号：`seezn-id-v1-1-16`、`seezn-id-v2-0-0`。Keycloak 按主题名区分，可同时安装两个 JAR：
+
+```text
+providers/
+  seezn-id-theme-1.1.16.jar   → seezn-id-v1-1-16
+  seezn-id-theme-2.0.0.jar    → seezn-id-v2-0-0
+```
+
+- 两个 JAR 都放入 `/opt/keycloak/providers/` 后重建 Keycloak；
+- Realm Settings → Themes 同时显示两个带版本的主题名；
+- 选 `seezn-id-v1-1-16` 为 1.x（含响应式抽屉导航），选 `seezn-id-v2-0-0` 为 2.0 液态玻璃；
+- Login / Account / Admin / Email 分别选择；建议同一 Realm 保持一致。
 
 ## 5. 管理员后台主题
 
